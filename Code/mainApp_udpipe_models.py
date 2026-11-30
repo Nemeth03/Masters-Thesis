@@ -3332,7 +3332,7 @@ class App(wx.Frame):
                 )
 
         # Set the number of growth stages
-        numberOfSteps = 100
+        numberOfSteps = 500
 
         # Analyze how the power-law exponent changes during network growth
         def analyzeGrowth(tokens, title, color):
