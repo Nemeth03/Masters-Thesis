@@ -1,171 +1,171 @@
 Extended Barabasi-Albert Analysis
 
 --- With Punctuation: Degree-2 Frequency Check ---
-Degree-2 nodes: 1882
-Degree-2 nodes used once: 1838
-Degree-2 nodes used more than once: 44
-Share of degree-2 nodes used once: 97.66%
+Degree-2 nodes: 1832
+Degree-2 nodes used once: 1832
+Degree-2 nodes used more than once: 0
+Share of degree-2 nodes used once: 100.00%
 
 --- With Punctuation ---
-Matched nodes: 3392, matched edges: 13773
-Edges added between existing nodes: 10382 (3.062 per new node)
+Matched nodes: 3392, matched edges: 16508
+Edges added between existing nodes: 13117 (3.868 per new node)
 Model seed: 42
 Closure probability: 50%
-Edges added through closure: 5275/10382 (50.81%)
+Edges added through closure: 6569/13117 (50.08%)
 
 --- REAL NETWORK ---
 Number of nodes: 3392
-Number of edges: 13773
-Average degree: 8.12087
+Number of edges: 16508
+Average degree: 9.73349
 Minimum degree: 1
 Median degree: 2.00
-Maximum degree: 1095
-Degree standard deviation: 38.29387
-Degree-1 nodes: 24 (0.71%)
-Degree-2 nodes: 1882 (55.48%)
-Network density: 0.00239
-Average clustering: 0.45389
-Transitivity: 0.03438
-Triangles: 29627
-Degree assortativity: -0.33710
+Maximum degree: 1075
+Degree standard deviation: 39.60183
+Degree-1 nodes: 28 (0.83%)
+Degree-2 nodes: 1832 (54.01%)
+Network density: 0.00287
+Average clustering: 0.48742
+Transitivity: 0.07294
+Triangles: 68172
+Degree assortativity: -0.29305
 Connected components: 1
 Largest component size: 3392
 
 --- REAL NETWORK POWER-LAW FIT ---
-Estimated gamma: 2.12794
-Minimum degree kMin: 10
-Tail nodes: 414 (12.21%)
-KS distance: 0.03316
+Estimated gamma: 2.06239
+Minimum degree kMin: 17
+Tail nodes: 303 (8.93%)
+KS distance: 0.02026
 
 --- EXTENDED BA ---
 Number of nodes: 3392
-Number of edges: 13773
-Average degree: 8.12087
+Number of edges: 16508
+Average degree: 9.73349
 Minimum degree: 1
 Median degree: 4.00
-Maximum degree: 222
-Degree standard deviation: 15.41586
-Degree-1 nodes: 741 (21.85%)
-Degree-2 nodes: 504 (14.86%)
-Network density: 0.00239
-Average clustering: 0.03777
-Transitivity: 0.03961
-Triangles: 6617
-Degree assortativity: -0.03886
+Maximum degree: 229
+Degree standard deviation: 18.08661
+Degree-1 nodes: 652 (19.22%)
+Degree-2 nodes: 444 (13.09%)
+Network density: 0.00287
+Average clustering: 0.04531
+Transitivity: 0.04819
+Triangles: 11227
+Degree assortativity: -0.02920
 Connected components: 1
 Largest component size: 3392
 
 --- EXTENDED BA POWER-LAW FIT ---
-Estimated gamma: 2.32698
-Minimum degree kMin: 9
-Tail nodes: 820 (24.17%)
-KS distance: 0.01968
+Estimated gamma: 2.61542
+Minimum degree kMin: 23
+Tail nodes: 325 (9.58%)
+KS distance: 0.02445
 
 --- EXTENDED BA + 50% CLOSURE ---
 Number of nodes: 3392
-Number of edges: 13773
-Average degree: 8.12087
+Number of edges: 16508
+Average degree: 9.73349
 Minimum degree: 1
 Median degree: 3.00
-Maximum degree: 320
-Degree standard deviation: 21.39274
-Degree-1 nodes: 1046 (30.84%)
-Degree-2 nodes: 557 (16.42%)
-Network density: 0.00239
-Average clustering: 0.29847
-Transitivity: 0.10031
-Triangles: 29232
-Degree assortativity: -0.12337
+Maximum degree: 323
+Degree standard deviation: 25.03029
+Degree-1 nodes: 913 (26.92%)
+Degree-2 nodes: 551 (16.24%)
+Network density: 0.00287
+Average clustering: 0.32413
+Transitivity: 0.11576
+Triangles: 46566
+Degree assortativity: -0.12215
 Connected components: 1
 Largest component size: 3392
 
 --- EXTENDED BA + 50% CLOSURE POWER-LAW FIT ---
-Estimated gamma: 2.17624
-Minimum degree kMin: 13
-Tail nodes: 425 (12.53%)
-KS distance: 0.02489
+Estimated gamma: 2.01626
+Minimum degree kMin: 7
+Tail nodes: 953 (28.10%)
+KS distance: 0.02819
 
 --- Without Punctuation: Degree-2 Frequency Check ---
-Degree-2 nodes: 1878
-Degree-2 nodes used once: 1841
-Degree-2 nodes used more than once: 37
-Share of degree-2 nodes used once: 98.03%
+Degree-2 nodes: 1839
+Degree-2 nodes used once: 1838
+Degree-2 nodes used more than once: 1
+Share of degree-2 nodes used once: 99.95%
 
 --- Without Punctuation ---
-Matched nodes: 3379, matched edges: 13766
-Edges added between existing nodes: 10388 (3.075 per new node)
+Matched nodes: 3379, matched edges: 15759
+Edges added between existing nodes: 12381 (3.665 per new node)
 Model seed: 42
 Closure probability: 50%
-Edges added through closure: 5125/10388 (49.34%)
+Edges added through closure: 6168/12381 (49.82%)
 
 --- REAL NETWORK ---
 Number of nodes: 3379
-Number of edges: 13766
-Average degree: 8.14797
+Number of edges: 15759
+Average degree: 9.32761
 Minimum degree: 1
 Median degree: 2.00
-Maximum degree: 897
-Degree standard deviation: 35.20415
-Degree-1 nodes: 18 (0.53%)
-Degree-2 nodes: 1878 (55.58%)
-Network density: 0.00241
-Average clustering: 0.40072
-Transitivity: 0.04036
-Triangles: 29492
-Degree assortativity: -0.30028
+Maximum degree: 909
+Degree standard deviation: 35.70251
+Degree-1 nodes: 21 (0.62%)
+Degree-2 nodes: 1839 (54.42%)
+Network density: 0.00276
+Average clustering: 0.39829
+Transitivity: 0.07138
+Triangles: 54366
+Degree assortativity: -0.26539
 Connected components: 1
 Largest component size: 3379
 
 --- REAL NETWORK POWER-LAW FIT ---
-Estimated gamma: 2.09249
-Minimum degree kMin: 13
-Tail nodes: 317 (9.38%)
-KS distance: 0.02619
+Estimated gamma: 2.04260
+Minimum degree kMin: 11
+Tail nodes: 471 (13.94%)
+KS distance: 0.01774
 
 --- EXTENDED BA ---
 Number of nodes: 3379
-Number of edges: 13766
-Average degree: 8.14797
+Number of edges: 15759
+Average degree: 9.32761
 Minimum degree: 1
 Median degree: 4.00
-Maximum degree: 209
-Degree standard deviation: 15.47557
-Degree-1 nodes: 718 (21.25%)
-Degree-2 nodes: 536 (15.86%)
-Network density: 0.00241
-Average clustering: 0.04004
-Transitivity: 0.04122
-Triangles: 6912
-Degree assortativity: -0.03607
+Maximum degree: 226
+Degree standard deviation: 17.42514
+Degree-1 nodes: 669 (19.80%)
+Degree-2 nodes: 467 (13.82%)
+Network density: 0.00276
+Average clustering: 0.04265
+Transitivity: 0.04559
+Triangles: 9791
+Degree assortativity: -0.03749
 Connected components: 1
 Largest component size: 3379
 
 --- EXTENDED BA POWER-LAW FIT ---
-Estimated gamma: 2.54968
-Minimum degree kMin: 16
-Tail nodes: 408 (12.07%)
-KS distance: 0.01948
+Estimated gamma: 2.54969
+Minimum degree kMin: 19
+Tail nodes: 387 (11.45%)
+KS distance: 0.02482
 
 --- EXTENDED BA + 50% CLOSURE ---
 Number of nodes: 3379
-Number of edges: 13766
-Average degree: 8.14797
+Number of edges: 15759
+Average degree: 9.32761
 Minimum degree: 1
 Median degree: 3.00
-Maximum degree: 293
-Degree standard deviation: 20.99001
-Degree-1 nodes: 1031 (30.51%)
-Degree-2 nodes: 574 (16.99%)
-Network density: 0.00241
-Average clustering: 0.29676
-Transitivity: 0.10130
-Triangles: 28458
-Degree assortativity: -0.11144
+Maximum degree: 292
+Degree standard deviation: 24.08266
+Degree-1 nodes: 934 (27.64%)
+Degree-2 nodes: 575 (17.02%)
+Network density: 0.00276
+Average clustering: 0.31620
+Transitivity: 0.11369
+Triangles: 42108
+Degree assortativity: -0.12021
 Connected components: 1
 Largest component size: 3379
 
 --- EXTENDED BA + 50% CLOSURE POWER-LAW FIT ---
-Estimated gamma: 2.16091
-Minimum degree kMin: 11
-Tail nodes: 522 (15.45%)
-KS distance: 0.02789
+Estimated gamma: 2.11578
+Minimum degree kMin: 12
+Tail nodes: 538 (15.92%)
+KS distance: 0.02708
