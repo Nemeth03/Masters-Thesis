@@ -107,7 +107,7 @@ Average clustering: 0.30316
 Transitivity: 0.04764
 Triangles: 30667
 Degree assortativity: -0.18939
-Connected components: 12
+Connected components: 1
 Largest component size: 3344
 
 --- LOCAL REUSE MODEL POWER-LAW FIT ---
@@ -116,13 +116,3 @@ Minimum degree kMin: 15
 Tail nodes: 279 (8.34%)
 KS distance: 0.02704
 Full-text fit error for plotted graph: 0.09784
-
-
-Metric			With punctuation, real → model		Without punctuation, real → model
-Nodes			3,392 → 3,319				3,379 → 3,344
-Edges			13,773 → 12,376				13,766 → 13,208
-Mean degree		8.12 → 7.46				8.15 → 7.90
-Fitted 			2.128 → 2.099				2.092 → 2.133
-Average clustering	0.454 → 0.365				0.401 → 0.303
-Degree-2 nodes		55.48% → 38.63%				55.58% → 42.25%
-Maximum degree		1,095 → 1,611				897 → 1,235
