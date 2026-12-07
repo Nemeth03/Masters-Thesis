@@ -169,3 +169,10 @@ Estimated gamma: 2.11578
 Minimum degree kMin: 12
 Tail nodes: 538 (15.92%)
 KS distance: 0.02708
+
+
+Metric			With punctuation, original → shuffled	Without punctuation, original → shuffled
+Distinct edges		13,773 → 16,508 (+19.9%)		13,766 → 15,759 (+14.5%)
+Degree-2 nodes		55.48% → 54.01%				55.58% → 54.42%
+Fitted 			2.128 → 2.062				2.092 → 2.043
+Average clustering	0.454 → 0.487				0.401 → 0.398
