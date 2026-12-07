@@ -169,3 +169,12 @@ Estimated gamma: 2.16091
 Minimum degree kMin: 11
 Tail nodes: 522 (15.45%)
 KS distance: 0.02789
+
+
+Metric			With punctuation, real → model	Without punctuation, real → model
+Fitted gamma		2.128 → 2.176			2.092 → 2.161
+Triangles		29,627 → 29,232			29,492 → 28,458
+Average clustering	0.454 → 0.298			0.401 → 0.297
+Degree-1 nodes		0.71% → 30.84%			0.53% → 30.51%
+Degree-2 nodes		55.48% → 16.42%			55.58% → 16.99%
+Maximum degree		1,095 → 320			897 → 293
