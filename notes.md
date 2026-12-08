@@ -5,3 +5,4 @@ try according to zipf law do more used nodes bring more edges, connectivity, tha
 
 punctuation should make lesser slope in zipf law
 
+custom DGM should approximate better real text networks
