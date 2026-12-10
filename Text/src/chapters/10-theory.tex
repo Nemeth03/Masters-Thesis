@@ -1,3 +1,925 @@
-\chapter{Teória}\label{ch:Teória}
+\chapter{Prehľad problematiky}\label{ch:theory}
 
-An example chapter.
+V tejto kapitole zavedieme základné pojmy teórie grafov a
+charakteristiky, ktoré použijeme pri porovnávaní slovných sietí.
+Potom ukážeme, ako z textu vytvoríme pozičnú slovnú sieť, a
+predstavíme vybrané modely sietí. Pri frekvenciách tokenov sa
+budeme venovať Zipfovmu zákonu. Na záver opíšeme, ako možno
+skúmať výskyt interpunkčných znamienok v texte a ich vplyv
+na štruktúru slovnej siete.
+
+
+\section{Teória~grafov}\label{sec:graph-theory}
+
+Teória grafov sa zaoberá štúdiom objektov a vzťahov medzi nimi.
+V dopravnej sieti môžeme ako objekty zvoliť mestá. Vzťahy
+medzi nimi potom predstavujú dopravné spojenia. Podobne môžeme
+reprezentovať používateľov sociálnej siete a ich vzájomné
+kontakty alebo slová v texte a ich spoločný výskyt.
+Na opis všetkých týchto sietí môžeme použiť pojmy
+teórie grafov~\cite{diestel2017graph,newman2003structure}.
+
+Základnými prvkami grafu sú vrcholy a hrany. Graf označujeme
+$G=(V,E)$, kde $V$ je množina vrcholov a $E$ je množina hrán.
+Vrcholom priraďujeme objekty skúmaného systému a hranami
+vyjadrujeme vzťahy medzi nimi. Ak je v neorientovanom grafe
+dvojica vrcholov $u$ a $v$ spojená hranou, nazývame ich susednými.
+Hrana je incidentná s každým zo svojich koncových vrcholov.
+V jednoduchom neorientovanom grafe predstavuje každá hrana
+neusporiadanú dvojicu $\{u,v\}$ rôznych vrcholov. Z tejto
+definície vyplýva, že takýto graf neobsahuje slučky ani
+viacnásobné hrany~\cite{diestel2017graph}.
+
+Na obrázku~\ref{fig:jednoduchy-graf} je znázornený jednoduchý
+neorientovaný graf s množinou vrcholov $V=\{a,b,c,d\}$
+a množinou hrán $E=\{\{a,b\},\{a,c\},\{b,c\},\{c,d\}\}$.
+Vrcholy $a$, $b$ a $c$ tvoria trojuholník. Vrchol $d$ je
+spojený jedinou hranou s vrcholom $c$.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[
+        vrchol/.style={circle, draw, minimum size=8mm, inner sep=0pt},
+        thick
+    ]
+        \node[vrchol] (a) at (0,1.6) {$a$};
+        \node[vrchol] (b) at (0,0)   {$b$};
+        \node[vrchol] (c) at (1.7,0.8) {$c$};
+        \node[vrchol] (d) at (3.4,0.8) {$d$};
+
+        \draw (a) -- (b) -- (c) -- (a);
+        \draw (c) -- (d);
+    \end{tikzpicture}
+    \caption{Jednoduchý neorientovaný graf so štyrmi vrcholmi.}
+    \label{fig:jednoduchy-graf}
+\end{figure}
+
+Pri reprezentácii niektorých vzťahov je dôležité aj poradie
+koncových vrcholov. V orientovanom grafe zapisujeme orientovanú
+hranu ako usporiadanú dvojicu $(u,v)$, ktorá vyjadruje spojenie
+z vrcholu $u$ do vrcholu $v$. Príkladom takéhoto vzťahu je
+odkaz z jednej webovej stránky na druhú. Pri neorientovanom
+grafe je vzťah symetrický a poradie koncových vrcholov je
+ľubovoľné. Samostatnou vlastnosťou je ohodnotenie hrán. Vo
+váženom grafe priraďujeme každej hrane číselnú hodnotu, ktorá
+môže vyjadrovať napríklad vzdialenosť, cenu alebo počet výskytov
+daného spojenia. Voľba orientácie a váh teda závisí od toho,
+ktoré vlastnosti vzťahov chceme v grafe
+zachovať~\cite{diestel2017graph,newman2003structure}.
+
+Štruktúru konečného grafu môžeme vyjadriť zoznamom jeho hrán,
+zoznamom susedov alebo maticou susednosti. Maticu susednosti
+grafu s $n=|V|$ vrcholmi označíme $A$. Jej riadky aj stĺpce
+zodpovedajú jednotlivým vrcholom. V jednoduchom neorientovanom
+grafe je prvok $A_{ij}$ rovný jednej, ak sú vrcholy $i$ a $j$
+spojené hranou, a nule v opačnom prípade. Matica je symetrická,
+pretože susednosť platí v oboch smeroch. Na hlavnej diagonále
+sú nuly, keďže jednoduchý graf nemá slučky. Ten istý graf
+môžeme opísať aj zoznamom susedov, v ktorom ku každému vrcholu
+priradíme vrcholy, s ktorými je priamo
+spojený~\cite{diestel2017graph}.
+
+Počet susedov vrcholu $v$ v jednoduchom neorientovanom grafe
+sa nazýva stupeň vrcholu a označuje sa $k_v$. Z matice
+susednosti ho získame sčítaním prvkov príslušného riadka.
+Napríklad na obrázku~\ref{fig:jednoduchy-graf} má vrchol $c$
+troch susedov, preto $k_c=3$. Vrchol so stupňom nula nazývame
+izolovaný. Pri orientovaných grafoch rozlišujeme vstupný
+a výstupný stupeň podľa toho, koľko hrán do vrcholu vstupuje
+a koľko z neho vystupuje~\cite{diestel2017graph}.
+
+Ak má jednoduchý neorientovaný graf $n>0$ vrcholov
+a $m=|E|$ hrán, jeho priemerný stupeň vypočítame ako
+\begin{equation}
+    \bar{k} = \frac{1}{n}\sum_{v\in V} k_v = \frac{2m}{n}.
+    \label{eq:priemerny-stupen}
+\end{equation}
+Vzťah vyplýva z toho, že každá hrana prispieva k stupňu
+oboch svojich koncových vrcholov, a preto sa v súčte stupňov
+započíta dvakrát~\cite{diestel2017graph}. S počtom vrcholov
+a hrán súvisí aj hustota grafu. Pre jednoduchý neorientovaný
+graf s aspoň dvoma vrcholmi je najväčší možný počet hrán
+$n(n-1)/2$. Hustota $\rho$ je pomer počtu hrán grafu
+k najväčšiemu možnému počtu hrán.
+\begin{equation}
+    \rho = \frac{2m}{n(n-1)}.
+    \label{eq:hustota-grafu}
+\end{equation}
+V úplnom grafe je každá dvojica rôznych vrcholov spojená
+hranou, preto je jeho hustota rovná $1$. Zo vzťahov
+\eqref{eq:priemerny-stupen} a \eqref{eq:hustota-grafu}
+vidíme, že pri rovnakom nenulovom priemernom stupni má graf
+s väčším počtom vrcholov menšiu hustotu.
+
+Priemerný stupeň zhrňuje stupne všetkých vrcholov do jednej
+hodnoty. Podrobnejšiu informáciu poskytuje rozdelenie stupňov,
+ktoré vyjadruje zastúpenie jednotlivých stupňov v grafe. Ak
+graf obsahuje $n_k$ vrcholov so stupňom $k$, ich relatívny
+podiel je
+\begin{equation}
+    p(k) = \frac{n_k}{n}.
+    \label{eq:rozdelenie-stupnov}
+\end{equation}
+Hodnotu $p(k)$ môžeme interpretovať ako pravdepodobnosť,
+že rovnomerne náhodne vybraný vrchol grafu má stupeň $k$.
+V niektorých sieťach sa stupne vrcholov sústreďujú okolo
+typickej hodnoty. V iných sieťach sa vyskytuje veľa vrcholov
+s nízkym stupňom a malá skupina vrcholov s výrazne vyšším
+stupňom. Rozdelenie stupňov umožňuje tieto prípady rozlíšiť
+aj vtedy, keď porovnávané siete majú rovnaký priemerný
+stupeň~\cite{newman2003structure}.
+
+Spojenia medzi vrcholmi môžu byť priame alebo môžu viesť
+cez ďalšie vrcholy. Cesta je postupnosť navzájom rôznych
+vrcholov, v ktorej sú každé dva po sebe idúce vrcholy
+spojené hranou. Dĺžka cesty je počet jej hrán. Ak medzi
+vrcholmi $u$ a $v$ existuje cesta, ich vzdialenosť $d(u,v)$
+je dĺžka najkratšej z týchto ciest. Na
+obrázku~\ref{fig:jednoduchy-graf} vedie najkratšia cesta
+z vrcholu $a$ do vrcholu $d$ cez vrchol $c$, takže $d(a,d)=2$.
+Graf nazývame súvislý, ak existuje cesta medzi každými dvoma
+jeho vrcholmi. Komponent súvislosti je maximálny súvislý
+podgraf. Aj izolovaný vrchol tvorí samostatný komponent
+súvislosti~\cite{diestel2017graph}.
+
+V súvislom grafe s aspoň dvoma vrcholmi priemerná dĺžka
+najkratšej cesty vyjadruje priemernú vzdialenosť medzi
+dvojicami rôznych vrcholov. Priemer grafu je najväčšia
+vzdialenosť medzi dvoma vrcholmi~\cite{diestel2017graph,newman2003structure}.
+Pri nesúvislom grafe treba určiť, ktoré dvojice vrcholov zahrnieme do výpočtu.
+Jednou z možností je obmedziť výpočet na najväčší
+komponent súvislosti.
+
+Vzdialenosti medzi vrcholmi opisujú, ako je sieť prepojená
+ako celok. V bezprostrednom okolí vrcholu nás môže zaujímať,
+do akej miery sú prepojení jeho susedia. Túto vlastnosť
+vyjadruje lokálny koeficient zhlukovania. Ak má vrchol $v$
+stupeň $k_v \geq 2$, jeho susedia tvoria $k_v(k_v-1)/2$
+dvojíc. Ak medzi susedmi vrcholu $v$ existuje $e_v$ hrán, lokálny
+koeficient zhlukovania vypočítame podľa definície
+Wattsa a Strogatza~\cite{watts1998collective}.
+\begin{equation}
+    C_v = \frac{2e_v}{k_v(k_v-1)}.
+    \label{eq:lokalne-zhlukovanie}
+\end{equation}
+Každá hrana medzi dvoma susedmi vrcholu $v$ s ním vytvára
+trojuholník. Koeficient preto udáva, aký podiel možných
+trojuholníkov s vrcholom $v$ v grafe skutočne existuje.
+Na obrázku~\ref{fig:jednoduchy-graf} má vrchol $c$ troch
+susedov. Z troch dvojíc jeho susedov je hranou spojená
+iba dvojica $\{a,b\}$, takže $C_c=1/3$. Priemerný
+koeficient zhlukovania označíme $\bar{C}$. Pri jeho výpočte
+v tejto práci priradíme vrcholom so stupňom menším ako dva
+hodnotu nula a následne spriemerujeme lokálne koeficienty
+všetkých vrcholov~\cite{newman2003structure}.
+
+Zhlukovanie môžeme na úrovni celého grafu vyjadriť aj
+tranzitivitou. Tá udáva podiel uzavretých dvojíc hrán
+so spoločným vrcholom zo všetkých takýchto dvojíc.
+Dvojica je uzavretá, ak sú jej dva krajné vrcholy spojené
+hranou a spolu so spoločným vrcholom tvoria trojuholník.
+Priemerný koeficient zhlukovania dáva pri výpočte rovnakú
+váhu každému vrcholu. Pri tranzitivite majú väčší vplyv
+vrcholy s vyšším stupňom, pretože sa pri nich vyskytuje
+viac dvojíc hrán~\cite{newman2003structure}.
+
+Na obrázku~\ref{fig:jednoduchy-graf} majú vrcholy $a$ a $b$
+lokálny koeficient zhlukovania $1$, vrchol $c$ hodnotu $1/3$
+a vrchol $d$ hodnotu $0$ podľa prijatej konvencie. Priemerný
+koeficient zhlukovania je preto $\bar{C}=7/12$. V grafe je
+zároveň päť dvojíc hrán so spoločným vrcholom, z ktorých tri
+sú uzavreté. Tranzitivita je teda $3/5$. Rozdiel medzi týmito
+hodnotami vyplýva z toho, že do priemeru prispievajú všetky
+vrcholy rovnakou váhou, kým pri tranzitivite rozhoduje počet
+dvojíc hrán pri jednotlivých vrcholoch.
+
+Pri analýze hrán môžeme sledovať aj to, aké stupne majú
+ich koncové vrcholy. Stupňová asortativita vyjadruje
+koreláciu medzi stupňami koncových vrcholov hrán. Kladná
+hodnota znamená, že vrcholy s vyšším stupňom majú tendenciu
+susediť s vrcholmi s vyšším stupňom a vrcholy s nižším
+stupňom s vrcholmi s nižším stupňom. Záporná hodnota
+vyjadruje tendenciu spájať vrcholy s vyšším stupňom
+s vrcholmi s nižším stupňom~\cite{newman2003structure}.
+
+Pri opise siete sa uvedené charakteristiky navzájom dopĺňajú.
+Počet vrcholov a hrán udáva základné rozmery siete, rozdelenie
+stupňov opisuje zastúpenie vrcholov s rôznym počtom susedov
+a zhlukovanie vyjadruje prepojenosť ich bezprostredného okolia.
+V nasledujúcej podkapitole tieto pojmy prenesieme do analýzy
+textu a vysvetlíme, ako z výskytu slov a interpunkčných
+znamienok vzniká slovná sieť.
+
+
+\section{Slovné~siete}\label{sec:word-networks}
+
+
+Pojmy teórie grafov môžeme použiť aj pri analýze prirodzeného
+jazyka. V slovnej sieti predstavujú vrcholy jazykové jednotky
+a hrany vyjadrujú vzťahy medzi nimi. Pomocou takejto siete
+môžeme skúmať, ktoré jednotky majú veľa rôznych susedov a ako
+sú jednotlivé časti siete prepojené. Význam týchto vlastností
+závisí od toho, čo predstavujú vrcholy a podľa akého pravidla
+vznikajú hrany~\cite{ferrer2001smallworld}.
+
+Slovné siete môžeme rozlišovať podľa toho, aký druh vzťahu
+zachytávajú. V sémantickej slovnej sieti môže hrana vyjadrovať
+významovú podobnosť. Motter a kol. napríklad vytvorili sieť
+anglických slov, v ktorej spojenia odvodili z hesiel slovníka
+významovo príbuzných slov~\cite{motter2002topology}. V syntaktickej
+slovnej sieti hrany vyjadrujú gramatické závislosti medzi slovami.
+Takéto spojenie môže vzniknúť napríklad medzi slovesom a jeho
+podmetom aj vtedy, keď sa medzi nimi vo vete nachádzajú ďalšie
+slová. Syntaktické siete využili Ferrer i Cancho a kol. pri
+porovnávaní štruktúry češtiny, nemčiny
+a rumunčiny~\cite{ferrer2004patterns}.
+
+Ďalší spôsob tvorby siete vychádza z pozície jednotiek v texte.
+Pri tomto prístupe môžeme skúmať spoločný výskyt slov v rámci
+vety alebo v úseku s vopred určeným počtom po sebe idúcich
+slov~\cite{ferrer2001smallworld}. Osobitným prípadom je
+\emph{pozičná slovná sieť}, v ktorej hrana vznikne medzi
+jednotkami, ktoré sa v spracovanej postupnosti aspoň raz
+vyskytli bezprostredne za sebou. Takéto pravidlo použili
+Dec a kol. pri analýze anglických a čínskych literárnych
+diel~\cite{dec2025shortestpath}.
+
+V tejto práci spracujeme text ako jednu postupnosť tokenov.
+Hrana preto môže vzniknúť aj medzi posledným ponechaným
+tokenom jednej vety a prvým ponechaným tokenom nasledujúcej vety.
+
+Pri tvorbe pozičnej slovnej siete najprv rozdelíme text
+na postupnosť tokenov. Token je jednotka, s ktorou ďalej
+pracujeme pri analýze. V závislosti od predspracovania môže
+predstavovať slovo, jeho základný tvar alebo ponechané
+interpunkčné znamienko. Každý výskyt má v postupnosti vlastnú
+pozíciu, pričom všetky výskyty rovnakého spracovaného tokenu
+zodpovedajú jednému vrcholu. Ak sa napríklad určitý token
+v texte vyskytne desaťkrát, pri tvorbe siete ho stále
+reprezentujeme jediným vrcholom.
+
+Spracovanú postupnosť zapíšeme ako $(t_1,t_2,\ldots,t_T)$,
+kde $T$ označuje celkový počet tokenov. Jednoduchý
+neorientovaný graf $G=(V,E)$ z tejto postupnosti vytvoríme
+takto:
+\begin{align}
+    V &= \{t_i \mid 1 \leq i \leq T\}, \\
+    E &= \bigl\{\{t_i,t_{i+1}\} \mid 1 \leq i < T,\;
+         t_i \neq t_{i+1}\bigr\}.
+    \label{eq:word-adjacency-edges}
+\end{align}
+Množina $V$ obsahuje rôzne tokeny a jej veľkosť označujeme
+$n=|V|$. Množina $E$ obsahuje hrany medzi rôznymi tokenmi,
+ktoré sa aspoň raz vyskytli bezprostredne po sebe. Opakované
+susedstvo tej istej dvojice tokenov sa v jednoduchom grafe
+zaznamená jedinou hranou. Ak sa rovnaký token vyskytne dvakrát
+bezprostredne po sebe, slučku do grafu nepridáme.
+
+Pravidlo tvorby hrán možno prispôsobiť tomu, ktoré vlastnosti
+textu chceme v sieti zachovať. V orientovanom variante môžeme
+hranu viesť od predchádzajúceho tokenu k nasledujúcemu.
+Vo váženom variante môže váha hrany vyjadrovať počet výskytov
+príslušnej dvojice. Jednoduchý neorientovaný graf zachytáva
+samotnú existenciu susedstva. Hrany v ňom vyjadrujú, ktoré
+dvojice tokenov sa v spracovanej postupnosti vyskytli vedľa
+seba, pričom údaje o poradí v rámci dvojice a počte jej
+výskytov sa v hranách neukladajú.
+
+Rozdiel medzi postupnosťou a grafom sa prejavuje aj pri
+porovnaní frekvencie tokenu a stupňa jeho vrcholu.
+Absolútnu frekvenciu tokenu $z$, teda počet jeho výskytov
+v spracovanej postupnosti, označíme $c(z)$. Stupeň $k_v$
+vyjadruje počet rôznych susedov vrcholu $v$.
+Pri postupnosti $(a,b,a,b,a)$ sa napríklad token $a$
+vyskytuje trikrát, ale vo výslednom grafe má iba jedného
+suseda. Vplyv poradia môžeme ukázať na postupnostiach
+$(a,b,a,c,b)$ a $(a,a,b,b,c)$. V oboch sa tokeny $a$ a $b$
+vyskytujú dvakrát a token $c$ raz. V prvej postupnosti
+vytvoria vrcholy $a$, $b$ a $c$ trojuholník. V druhej zostanú
+iba hrany $\{a,b\}$ a $\{b,c\}$, takže stupne vrcholov $a$
+a $c$ klesnú z dvoch na jeden. Premiešanie tokenov tak
+zachováva ich frekvencie a počet rôznych tokenov. Susedstvá,
+stupne vrcholov aj ďalšie charakteristiky siete sa môžu zmeniť.
+
+To, ktoré dvojice tokenov v spracovanej postupnosti susedia,
+závisí aj od toho, ako naložíme s interpunkciou.
+Na obrázku~\ref{fig:word-networks-punctuation} uvádzame
+príklad pre vetu \emph{Klient čaká, server odpovedá.}
+Pre názornosť ponechávame slová v pôvodnom tvare a zapisujeme
+ich malými písmenami. Pri ponechaní interpunkcie má čiarka
+vlastný vrchol. Jeho susedmi sú vrcholy zodpovedajúce tokenom
+\emph{čaká} a \emph{server}.
+Po vynechaní čiarky tieto dva tokeny v spracovanej
+postupnosti nasledujú bezprostredne za sebou, a preto
+medzi ich vrcholmi vznikne hrana. Bodka na konci vety
+má vo variante s interpunkciou jediného suseda, token
+\emph{odpovedá}. Podobný postup porovnania variantov
+s interpunkciou a bez nej použili
+Dec a kol.~\cite{dec2025shortestpath}.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[
+        vrchol/.style={
+            draw, rounded corners=2pt, minimum height=7mm,
+            minimum width=10mm, inner sep=3pt
+        },
+        x=1.85cm, y=1cm
+    ]
+        \node[anchor=west] at (-0.4,0.65) {S interpunkciou};
+        \node[vrchol] (klient1) at (0,0) {klient};
+        \node[vrchol] (caka1) at (1,0) {čaká};
+        \node[vrchol] (ciarka) at (2,0) {\texttt{,}};
+        \node[vrchol] (server1) at (3,0) {server};
+        \node[vrchol] (odpoveda1) at (4,0) {odpovedá};
+        \node[vrchol] (bodka) at (5,0) {\texttt{.}};
+        \draw (klient1) -- (caka1) -- (ciarka) -- (server1)
+              -- (odpoveda1) -- (bodka);
+
+        \node[anchor=west] at (-0.4,-0.85) {Bez interpunkcie};
+        \node[vrchol] (klient2) at (0,-1.5) {klient};
+        \node[vrchol] (caka2) at (1,-1.5) {čaká};
+        \node[vrchol] (server2) at (3,-1.5) {server};
+        \node[vrchol] (odpoveda2) at (4,-1.5) {odpovedá};
+        \draw (klient2) -- (caka2) -- (server2) -- (odpoveda2);
+    \end{tikzpicture}
+    \caption[Pozičné slovné siete.]{Pozičné slovné siete vytvorené z vety
+    \emph{Klient čaká, server odpovedá.} pri ponechaní
+    a vynechaní interpunkcie.}
+    \label{fig:word-networks-punctuation}
+\end{figure}
+
+Pozičnú slovnú sieť môžeme sledovať aj počas spracovania
+textu. Prvý výskyt tokenu vytvorí nový vrchol, ktorý spojíme
+s vrcholom predchádzajúceho tokenu, ak taký token existuje.
+Nová hrana môže vzniknúť aj medzi dvoma existujúcimi vrcholmi,
+keď rôzne už známe tokeny prvýkrát nasledujú bezprostredne za
+sebou. Po spracovaní prvých $t$ tokenov označíme počet vrcholov
+$n(t)$ a počet hrán $m(t)$. Pre celý text platí $n(T)=n$ a
+$m(T)=m$. Pri predlžovaní spracovaného úseku môžeme sledovať,
+ako sa menia aj ďalšie charakteristiky siete. Dec a kol. takto skúmali závislosť
+priemernej dĺžky najkratšej cesty od počtu vrcholov
+v sieti~\cite{dec2025shortestpath}.
+
+V pozičnej slovnej sieti je $n(t)$ zároveň počtom rôznych
+tokenov v spracovanom úseku. Rast slovnej zásoby možno opísať
+\emph{Heapsovým zákonom}
+\begin{equation}
+    n(t) \approx K t^{\beta},
+    \qquad K>0,\quad 0<\beta<1.
+    \label{eq:heaps-law}
+\end{equation}
+Ide o empirický opis, podľa ktorého počet rôznych tokenov
+s dĺžkou textu rastie pomalšie ako celkový počet
+tokenov~\cite{manning2008introduction}. Ak je token na pozícii
+$t+1$ nový, platí $n(t+1)-n(t)=1$. Pri opakovanom tokene je
+rozdiel nulový. Pravdepodobnosť výskytu nového tokenu preto
+určuje očakávaný prírastok počtu vrcholov v jednom kroku.
+
+Rozlíšenie medzi vznikom nového vrcholu a vznikom spojenia
+medzi už existujúcimi vrcholmi je dôležité aj pri modelovaní
+rastu siete. V nasledujúcej podkapitole preto predstavíme
+vybrané modely sietí a mechanizmy, ktorými v nich vznikajú
+vrcholy a hrany.
+
+
+\section{Modely~sietí a~Zipfov~zákon}\label{sec:network-models}
+
+
+Hrany pozičnej slovnej siete vznikajú medzi rôznymi tokenmi,
+ktoré sa v spracovanej postupnosti aspoň raz vyskytli bezprostredne
+za sebou. Siete môžeme vytvoriť aj pomocou modelov, ktoré
+predpisujú pravidlá vzniku vrcholov a hrán. Porovnaním sietí
+vytvorených z textu so sieťami vytvorenými modelom môžeme
+skúmať, ktoré vlastnosti siete dané pravidlá vystihujú.
+Pri porovnávaní budeme sledovať počet vrcholov a hrán,
+rozdelenie stupňov, zhlukovanie a vzdialenosti medzi
+vrcholmi~\cite{newman2003structure}. Frekvencie tokenov
+budeme opisovať pomocou Zipfovho zákona.
+
+\subsection{Referenčné modely sietí}
+\label{sec:reference-network-models}
+
+Jedným zo základných východísk pri porovnávaní sietí je náhodný
+graf. Erdős a Rényi skúmali model, ktorý označujeme $G(n,m)$.
+Na začiatku určíme počet vrcholov $n$ a počet hrán $m$. Z dvojíc
+rôznych vrcholov potom rovnomerne náhodne vyberieme presne
+$m$ dvojíc. Každý jednoduchý neorientovaný graf na danej množine
+vrcholov s presne $m$ hranami má v tomto modeli rovnakú
+pravdepodobnosť~\cite{erdos1959random}.
+
+Príbuzný model $G(n,p)$ zaviedol Gilbert. Každú dvojicu rôznych
+vrcholov spojíme hranou nezávisle od ostatných dvojíc
+s pravdepodobnosťou $p$. Počet hrán je v tomto prípade náhodný
+a jeho očakávaná hodnota je $p\,n(n-1)/2$. Stupeň jednotlivého
+vrcholu má binomické rozdelenie s parametrami $n-1$
+a $p$, pretože vrchol môže byť spojený s každým z ostatných
+$n-1$ vrcholov~\cite{gilbert1959random,newman2003structure}.
+V tejto práci nám model $G(n,m)$ umožní porovnať slovnú sieť
+s náhodným grafom, ktorý má rovnaký počet vrcholov aj hrán.
+
+Pri náhodnom výbere hrán sú všetky dvojice vrcholov rovnocenné.
+Watts a Strogatz vyšli z pravidelnej siete, v ktorej sú vrcholy
+usporiadané na kružnici a každý vrchol je spojený s rovnakým
+počtom najbližších susedov. Každú hranu posúdime raz. S určenou
+pravdepodobnosťou jeden z jej koncových vrcholov nahradíme
+náhodne vybraným vrcholom tak, aby nevznikla slučka ani
+viacnásobná hrana. Takto môžu vzniknúť spojenia medzi časťami siete,
+ktoré boli v pôvodnom usporiadaní od seba vzdialené.
+Watts a Strogatz ukázali, že pri vhodnom nastavení môže
+model súčasne vykazovať vysoký priemerný koeficient zhlukovania
+a malú priemernú dĺžku najkratšej cesty. Takáto kombinácia
+vlastností je charakteristická pre siete malého
+sveta~\cite{watts1998collective}.
+
+Obrázok~\ref{fig:watts-strogatz-rewiring} znázorňuje
+prepojenie jednej hrany v pravidelnej sieti. Zmena jedného
+koncového vrcholu zachováva celkový počet hrán.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[
+        vrchol/.style={circle, draw, fill=white, inner sep=0pt,
+                       minimum size=2.8mm},
+        menena/.style={very thick}
+    ]
+        \foreach \pos in {0cm,5.1cm} {
+            \begin{scope}[xshift=\pos]
+                \foreach \i/\uhol in {
+                    0/0,1/45,2/90,3/135,4/180,5/225,6/270,7/315
+                } {
+                    \node[vrchol] (v\i) at (\uhol:1.52cm) {};
+                }
+
+                % Susedia na kružnici.
+                \foreach \a/\b in {0/1,1/2,2/3,3/4,4/5,5/6,6/7,7/0} {
+                    \draw (v\a) -- (v\b);
+                }
+
+                % Druhí najbližší susedia okrem menenej hrany.
+                \foreach \a/\b in {1/3,2/4,3/5,4/6,5/7,6/0,7/1} {
+                    \draw (v\a) -- (v\b);
+                }
+            \end{scope}
+        }
+
+        \begin{scope}
+            \coordinate (u) at (0:1.38cm);
+            \coordinate (v) at (90:1.38cm);
+            \draw[menena,dashed] (u) -- (v);
+            \node at (0,-2.05) {Pravidelná sieť};
+        \end{scope}
+
+        \begin{scope}[xshift=5.1cm]
+            \draw[menena] (1.38,0) -- (-1.38,0);
+            \node at (0,-2.05) {Sieť po prepojení hrany};
+        \end{scope}
+    \end{tikzpicture}
+    \caption[Prepojenie jednej hrany vo Wattsovom--Strogatzovom
+    modeli.]{Prepojenie jednej hrany vo Wattsovom--Strogatzovom
+    modeli. Prerušovane je vyznačená pôvodná hrana a hrubou
+    čiarou jej nové spojenie.}
+    \label{fig:watts-strogatz-rewiring}
+\end{figure}
+
+V predchádzajúcich modeloch je počet vrcholov daný na začiatku.
+Barabásiho--Albertov model opisuje sieť, do ktorej vrcholy
+pribúdajú postupne. V každom kroku sa pridá nový vrchol
+a spojí sa pevným počtom hrán s rôznymi existujúcimi vrcholmi.
+Pri výbere koncového vrcholu vznikajúcej hrany majú vrcholy
+s vyšším stupňom väčšiu pravdepodobnosť výberu. Tento mechanizmus
+sa nazýva \emph{preferenčné pripájanie}. Nech $V$ je množina
+existujúcich vrcholov a $S \subseteq V$ množina vrcholov, z
+ktorých pri pridávaní danej hrany môžeme vybrať. Pravdepodobnosť
+výberu vrcholu $v \in S$ je
+\begin{equation}
+    \pi(v \mid S) = \frac{k_v}{\sum_{u\in S} k_u},
+    \label{eq:preferential-attachment}
+\end{equation}
+kde $k_v$ je stupeň vrcholu $v$~\cite{barabasi1999emergence}.
+
+Preferenčné pripájanie vedie k tomu, že vrchol, ktorý už získal
+veľa hrán, má väčšiu šancu získať ďalšie. V sieti tak môže
+vzniknúť veľa vrcholov s nízkym stupňom a malá skupina vrcholov
+s vysokým stupňom. V klasickom Barabásiho--Albertovom modeli sa rozdelenie
+stupňov pri veľkých hodnotách $k$ asymptoticky riadi
+mocninovým zákonom
+\begin{equation}
+    p(k) \propto k^{-\gamma},
+    \label{eq:network-power-law}
+\end{equation}
+kde $\gamma$ označuje exponent mocninového rozdelenia.
+Pre klasický model platí $\gamma=3$~\cite{newman2003structure,barabasi2016network}.
+Obrázok~\ref{fig:ba-rozdelenie-stupnov} porovnáva dva
+spôsoby zobrazenia rozdelenia stupňov.
+Pri logaritmickom zoskupení majú intervaly pri vyšších stupňoch
+väčšiu šírku. Takéto zobrazenie môže zmierniť kolísanie spôsobené
+malým počtom vrcholov s vysokým stupňom~\cite{barabasi2016network}.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.75\linewidth]{images/ba-degree-distribution.jpg}
+    \caption[Rozdelenie stupňov v Barabásiho--Albertovom modeli]{
+        Rozdelenie stupňov vrcholov v sieti so $100\,000$
+        vrcholmi vytvorenej Barabásiho--Albertovým modelom.
+        Každý nový vrchol sa pripájal tromi hranami.
+        Fialové body zodpovedajú zoskupeniu stupňov do intervalov
+        rovnakej šírky a zelené body logaritmickému zoskupeniu.
+        Čierna priamka znázorňuje mocninovú závislosť
+        s exponentom $\gamma=3$~\cite{barabasi2016network}.
+    }
+    \label{fig:ba-rozdelenie-stupnov}
+\end{figure}
+
+Pri empirickej sieti môže byť mocninové rozdelenie vhodnou
+aproximáciou od určitého stupňa $k_{\min}$. Časť rozdelenia
+pre $k \geq k_{\min}$ nazývame chvostom rozdelenia. Exponent
+$\gamma$ odhadujeme zo stupňov vo vybranom chvoste. Pri opise výsledku je preto užitočné uviesť
+aj počet vrcholov, z ktorých odhad vychádza. Dve siete s
+podobnou hodnotou $\gamma$ totiž môžu mať odlišné $k_{\min}$
+a odhad sa môže týkať rozdielneho podielu ich
+vrcholov~\cite{clauset2009powerlaw}.
+
+Zhodu empirického a teoretického rozdelenia v chvoste
+vyjadruje Kolmogorovova--Smirnovova vzdialenosť. Je to
+najväčší absolútny rozdiel medzi hodnotami empirickej
+a teoretickej distribučnej funkcie pre
+$k \geq k_{\min}$~\cite{clauset2009powerlaw}. Menšia vzdialenosť znamená
+bližšiu zhodu týchto dvoch funkcií. V aplikácii vyberieme
+z posudzovaných hraníc tú hodnotu $k_{\min}$, pri ktorej
+je táto vzdialenosť najmenšia.
+
+\newpage
+
+Preferenčné pripájanie ovplyvňuje, ktoré vrcholy získavajú
+hrany. O prepojenosti ich susedov môžeme rozhodovať ďalším
+pravidlom. Holmeho--Kimov model rozširuje Barabásiho--Albertov
+model o krok uzatvárania trojuholníkov. Keď sa nový vrchol
+pripojí k existujúcemu vrcholu, ďalšia hrana môže spojiť
+nový vrchol s jedným zo susedov práve vybraného vrcholu.
+Pridaním hrany k susedovi, s ktorým nový vrchol ešte nie je
+spojený, vznikne trojuholník. Ak vhodný sused nie je k
+dispozícii, ďalšia hrana sa vytvorí preferenčným pripájaním.
+Pravdepodobnosť pokusu o uzatvorenie trojuholníka je
+parametrom modelu, ktorým možno ovplyvniť priemerný
+koeficient zhlukovania~\cite{holme2002growing}.
+
+Na obrázku~\ref{fig:holme-kim} je znázornené preferenčné
+pripájanie a následný krok uzatvárania trojuholníka
+v Holmeho--Kimovom modeli.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\linewidth]{images/holme-kim.png}
+    \caption[Preferenčné pripájanie a uzatváranie trojuholníka]{
+    Preferenčné pripájanie a uzatváranie trojuholníka
+    v Holmeho--Kimovom modeli. V kroku (a) sa nový vrchol
+    $v$ pripojí k vrcholu $u$, ktorého pravdepodobnosť
+    výberu je úmerná jeho stupňu. V kroku (b) sa vrchol
+    $v$ pripojí k jednému zo susedov vrcholu $u$,
+    označenému $w$. Symbol $\times$ označuje vrcholy,
+    ku ktorým sa $v$ v kroku (b) nemôže pripojiť,
+    pretože by nevznikol trojuholník alebo príslušná
+    hrana už existuje~\cite{holme2002growing}.
+    }
+    \label{fig:holme-kim}
+\end{figure}
+
+Trojuholníky vznikajú aj pri raste deterministického
+pseudofraktálneho grafu Dorogovtseva, Goltseva a Mendesa
+(DGM). V pôvodnom opise rast začína jedinou hranou, z ktorej
+v prvom kroku vznikne trojuholník~\cite{dorogovtsev2002pseudofractal}.
+V aplikácii používame tento trojuholník ako počiatočný graf.
+V každej ďalšej etape pridáme ku každej hrane prítomnej na
+konci predchádzajúcej etapy jeden nový vrchol. Spojíme ho
+s oboma koncovými vrcholmi danej hrany a pôvodnú hranu
+ponecháme. Prvým rozšírením trojuholníka tak získame graf
+so šiestimi vrcholmi a deviatimi hranami. Počet vrcholov
+aj počet hrán sú určené počtom etáp rastu.
+
+\subsection{Model Local Reuse}
+\label{sec:local-reuse-model}
+
+V pozičnej slovnej sieti môže nová hrana vzniknúť aj medzi
+dvoma vrcholmi, ktoré už v sieti existujú. Stačí, aby sa dva
+rôzne, už známe tokeny prvýkrát vyskytli bezprostredne za sebou.
+Opakovaný výskyt dvojice, ktorej vrcholy už spája hrana,
+počet hrán nezmení. Na tomto rozlíšení je založený model
+\emph{Local Reuse}, ktorý používame v tejto práci. Model
+generuje postupnosť tokenov a po každom kroku aktualizuje
+ich frekvencie aj pozičnú slovnú sieť. Susedstvá vytvorené
+v doterajšom priebehu generovania pritom ovplyvňujú výber
+ďalšieho tokenu.
+
+Postupnosť začína jedným tokenom, ktorý vytvorí prvý vrchol.
+Po vygenerovaní prvých $t$ tokenov model s pravdepodobnosťou
+$p_{\mathrm{nov}}(t)$ vytvorí nový token. Počet rôznych
+tokenov sa tým zvýši z $n(t)$ na $n(t)+1$ a nový vrchol
+sa spojí s vrcholom zodpovedajúcim tokenu na pozícii $t$.
+Pravdepodobnosť výskytu nového tokenu má v modeli tvar
+\begin{equation}
+    p_{\mathrm{nov}}(t) = \lambda t^{-\delta},
+    \qquad t \geq 1,\quad 0 < \lambda \leq 1,\quad \delta \geq 0.
+    \label{eq:local-reuse-innovation}
+\end{equation}
+Parameter $\lambda$ určuje pravdepodobnosť pridania nového
+tokenu po prvom tokene. Parameter $\delta$ určuje rýchlosť
+jej poklesu. Pri $\delta=0$ je táto pravdepodobnosť
+konštantná. Ak je $\delta>0$, s predlžovaním postupnosti
+klesá aj očakávaný prírastok počtu rôznych tokenov v jednom
+kroku. Tento mechanizmus nadväzuje na opis rastu slovnej
+zásoby v podkapitole~\ref{sec:word-networks}.
+
+S pravdepodobnosťou $1-p_{\mathrm{nov}}(t)$ sa zopakuje
+niektorý z už použitých tokenov. Ak má vrchol zodpovedajúci
+poslednému tokenu aspoň jedného suseda, model použije lokálny
+výber s pravdepodobnosťou $q$ a globálny výber
+s pravdepodobnosťou $1-q$, kde $0 \leq q \leq 1$.
+Pri lokálnom výbere tvoria množinu kandidátov tokeny
+zodpovedajúce susedom posledného vrcholu. Pri globálnom
+výbere sú kandidátmi všetky doteraz použité tokeny vrátane
+posledného. Globálny výber sa použije aj vtedy, keď posledný
+vrchol nemá suseda.
+
+Pravdepodobnosť výberu kandidáta je v oboch prípadoch
+úmerná počtu jeho doterajších výskytov. Ak $c_t(z)$ označuje
+počet výskytov tokenu $z$ medzi prvými $t$ tokenmi, pri
+globálnom výbere má tento token pravdepodobnosť $c_t(z)/t$.
+Pri lokálnom výbere sa $c_t(z)$ delí súčtom počtov výskytov
+tokenov v množine lokálnych kandidátov. Častejšie tokeny
+tak majú medzi kandidátmi vyššiu pravdepodobnosť výberu.
+Parameter $q$ ovplyvňuje, ako často je výber obmedzený
+na už vytvorené susedstvá.
+
+Lokálny výber zopakuje dvojicu, ktorej vrcholy už v sieti
+spája hrana. Globálny výber môže zopakovať existujúce
+susedstvo alebo vytvoriť hranu medzi dvoma doteraz
+nesusednými vrcholmi. Pri zopakovaní posledného tokenu
+bezprostredne po sebe sa zvýši jeho frekvencia a množina
+hrán zostane rovnaká. Uvažujme napríklad postupnosť
+$(a,b,c)$, ktorej zodpovedajú hrany $\{a,b\}$ a $\{b,c\}$.
+Pri lokálnom výbere po tokene $c$ môže nasledovať iba
+token $b$. Ak globálny výber zvolí token $a$, vznikne
+hrana $\{a,c\}$ a uzavrie sa trojuholník. Aj jednoduché
+pravidlo výberu tak môže ovplyvniť počet hrán a zhlukovanie
+v simulovanej sieti.
+
+Výsledkom simulácie je postupnosť identifikátorov tokenov,
+z ktorej vytvoríme pozičnú slovnú sieť rovnakým pravidlom
+ako pri spracovanom texte. Identifikátory slúžia na
+rozlíšenie tokenov. Konkrétne slová ani interpunkčné
+znamienka im nepriraďujeme. Pri vyhodnotení
+preto porovnávame štruktúru simulovanej siete so štruktúrou
+siete z textu, osobitne pre variant s interpunkciou
+a variant bez nej. Zhodu vybraných charakteristík
+posudzujeme v podkapitole~\ref{sec:research-local-reuse}.
+
+\subsection{Zipfov zákon}
+\label{sec:zipf-law}
+
+Frekvencie tokenov môžeme opísať aj štatistickým modelom
+založeným na \emph{Zipfovom zákone}. Tokeny zoradíme zostupne
+podľa počtu výskytov a token na pozícii $r$ v tomto usporiadaní
+označíme $z_r$. Najčastejší token má poradie $r=1$, ďalší
+$r=2$ a tak ďalej. Zipfov zákon vyjadruje, že frekvencia
+klesá približne nepriamo úmerne poradiu. Všeobecnejší
+mocninový tvar umožňuje použiť exponent $\alpha$, ktorý
+určuje rýchlosť poklesu. Klasickému Zipfovmu zákonu zodpovedá
+$\alpha=1$~\cite{manning2008introduction}.
+
+Ak má spracovaný text $n$ rôznych tokenov a celkovú dĺžku
+$T$, pravdepodobnosť priradenú tokenu s poradím $r$ a jeho
+očakávaný počet výskytov môžeme zapísať ako
+\begin{equation}
+    p_r = \frac{r^{-\alpha}}{\sum_{j=1}^{n} j^{-\alpha}},
+    \qquad \widehat{c}(z_r) = T p_r.
+    \label{eq:zipf-rank-frequency}
+\end{equation}
+Menovateľ zabezpečuje, že súčet pravdepodobností pre všetky
+poradia je jedna. V dvojitej logaritmickej mierke ležia
+očakávané počty výskytov na priamke so smernicou $-\alpha$.
+V aplikácii porovnáme pozorované počty výskytov $c(z_r)$
+s očakávanými počtami $\widehat{c}(z_r)$ podľa ideálneho
+Zipfovho rozdelenia s exponentom
+$\alpha=1$. Pri porovnaní variantov s interpunkciou a bez
+nej použijeme jednu spoločnú referenčnú krivku odvodenú
+z dĺžky a počtu rôznych tokenov vo variante s ponechanou
+interpunkciou.
+
+Zipfov exponent $\alpha$ opisuje pokles frekvencie s poradím
+tokenu. Exponent $\gamma$ v rovnici~\eqref{eq:network-power-law}
+sa vzťahuje na rozdelenie stupňov vrcholov. Premiešaním
+postupnosti tokenov zachováme ich frekvencie, a teda aj
+Zipfovu krivku. Zmena susedstva pritom môže zmeniť rozdelenie
+stupňov výslednej siete. Sledovaním oboch rozdelení tak získame informácie o frekvenciách
+tokenov aj o štruktúre slovnej siete.
+
+Pri slovných sieťach zároveň záleží na tom, ktoré jednotky
+zahrnieme do postupnosti tokenov. V nasledujúcej podkapitole
+sa preto budeme venovať interpunkčným znamienkam a ich úlohe
+v texte a v slovných sieťach.
+
+
+\section{Interpunkčné~znamienka~v~texte~a~v~slovných~sieťach}\label{sec:interpunction-marks}
+
+
+Interpunkčné znamienka pomáhajú členiť písaný text a vyjadrovať
+vzťahy medzi jeho časťami. Bodka, otáznik a výkričník spravidla
+označujú koniec vety. Čiarka môže oddeľovať časti súvetia alebo
+jednotlivé položky výpočtu. Umiestnenie znamienka môže ovplyvniť
+aj to, ako čitateľ vetu pochopí. Interpunkcia tak poskytuje
+informáciu o organizácii textu, ktorú možno skúmať aj pomocou
+kvantitatívnych metód~\cite{Kulig_2017}.
+
+Pri opise interpunkcie môžeme sledovať zastúpenie jednotlivých
+znamienok a ich rozmiestnenie. Na porovnanie textov rôznej
+dĺžky je vhodné použiť relatívnu frekvenciu. Počet výskytov
+znamienka $z$ označíme rovnako ako pri ostatných tokenoch
+$c(z)$. Ak $T$ označuje celkový počet tokenov v spracovanej
+postupnosti s interpunkciou, relatívnu frekvenciu znamienka
+vypočítame ako
+\begin{equation}
+    f(z) = \frac{c(z)}{T}.
+    \label{eq:punctuation-relative-frequency}
+\end{equation}
+Vynásobením hodnoty $f(z)$ číslom $1000$ získame počet výskytov
+znamienka prepočítaný na tisíc tokenov. Pri porovnaní textov je
+dôležité dodržať rovnaké pravidlá tokenizácie a rovnaký
+spôsob výpočtu relatívnej frekvencie.
+
+Frekvencie tokenov možno skúmať aj prostredníctvom ich poradia.
+Na tento účel môžeme využiť postup založený na Zipfovom zákone
+z podkapitoly~\ref{sec:network-models}. Kulig a kol. takto analyzovali
+literárne korpusy v šiestich európskych jazykoch. Zistili, že
+čiarka sa vo všetkých skúmaných jazykových korpusoch umiestnila
+na prvom mieste, keď do poradia zahrnuli slová aj interpunkčné
+znamienka. Bodka patrila tiež medzi najčastejšie tokeny.
+V analyzovaných textoch mali tieto znamienka z hľadiska
+frekvencie podobné postavenie ako najčastejšie slová
+a ovplyvnili tvar závislosti medzi poradím
+a frekvenciou~\cite{Kulig_2017}.
+
+Frekvencia opisuje, koľkokrát sa znamienko vyskytlo. Ďalšiu
+informáciu získame zo vzdialeností medzi jeho výskytmi.
+Dva texty s rovnakou relatívnou frekvenciou čiarok môžu mať
+čiarky rozmiestnené odlišne. V jednom texte môžu oddeľovať
+úseky približne rovnakej dĺžky, v druhom sa môžu krátke
+úseky striedať s dlhšími. Vzdialenosť možno vyjadriť počtom
+slov medzi dvoma po sebe nasledujúcimi výskytmi sledovaných
+znamienok. Podľa cieľa analýzy môžeme sledovať napríklad
+vzdialenosti medzi čiarkami alebo vzdialenosti medzi
+ľubovoľnými dvoma po sebe nasledujúcimi znamienkami z
+vybranej skupiny.
+
+Takýto prístup použili Stanisz a kol. pri analýze literárnych
+textov v siedmich jazykoch. Vzdialenosti medzi znamienkami merali
+počtom slov a skúmali, ako dobre ich empirické rozdelenie
+vystihuje diskrétne Weibullovo rozdelenie. Porovnali varianty,
+v ktorých zohľadnili znamienka ukončujúce vetu, následne
+k nim pridali čiarky a napokon zahrnuli všetky sledované
+znamienka. Ich výsledky ukázali, že diskrétne Weibullovo
+rozdelenie môže vystihnúť rozmiestnenie znamienok v rozličných
+textoch, pričom hodnoty jeho parametrov sa medzi jazykmi
+líšili~\cite{stanisz2023punctuation}.
+
+Na obrázku~\ref{fig:punctuation-distances} sú tri varianty
+analýzy vzdialeností medzi znamienkami v románe
+\emph{David Copperfield}. Pri samotných znamienkach
+ukončujúcich vetu histogram zachytáva dĺžky úsekov medzi
+koncami viet. Pridaním čiarok sa niektoré z týchto úsekov
+rozdelia na kratšie časti. Po zahrnutí všetkých sledovaných
+znamienok rozdelenie opisuje aj hranice ďalších častí viet.
+Pri interpretácii si treba všimnúť, že panel (b1) má na
+vodorovnej osi širší zobrazený rozsah ako panely (b2) a (b3).
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=\linewidth]{images/stanisz-interpunkcia-david-copperfield.pdf}
+    \caption[Rozdelenie vzdialeností medzi interpunkčnými znamienkami]{
+        Rozdelenie počtu slov medzi po sebe nasledujúcimi
+        interpunkčnými znamienkami v románe
+        \emph{David Copperfield}. Panel (b1) zahŕňa znamienka
+        ukončujúce vetu, panel (b2) aj čiarky a panel (b3)
+        všetky sledované znamienka. Modré body znázorňujú
+        odhadnuté diskrétne Weibullovo
+        rozdelenie~\cite{stanisz2023punctuation}.
+    }
+    \label{fig:punctuation-distances}
+\end{figure}
+
+V pozičnej slovnej sieti získame ďalší pohľad na interpunkciu,
+pretože znamienko môžeme reprezentovať samostatným vrcholom.
+Ako sme ukázali na obrázku~\ref{fig:word-networks-punctuation},
+ponechaná čiarka má vlastných susedov. Ak ju pri predspracovaní
+vynecháme, jej pôvodní susedia sa môžu dostať v postupnosti
+vedľa seba a vytvoriť hranu. Výsledný graf teda závisí od
+toho, či interpunkciu vynecháme pred tvorbou siete alebo
+odstránime jej vrcholy až z hotovej siete. Prvý postup môže
+vytvoriť nové hrany medzi slovami. Pri druhom postupe sa iba
+odstránia vybrané vrcholy a hrany, ktoré s nimi boli incidentné.
+
+Často sa vyskytujúce znamienko môže susediť s mnohými rôznymi
+tokenmi a získať vysoký stupeň. Ako sme uviedli v
+podkapitole~\ref{sec:word-networks}, jeho stupeň závisí od
+rozmanitosti susedov. Opakované susedstvo s rovnakým tokenom
+už existujúcu hranu v jednoduchom grafe nepridá znova.
+Zahrnutie interpunkcie preto môže ovplyvniť rozdelenie stupňov
+aj ďalšie charakteristiky, ktoré závisia od prepojenia
+vrcholov~\cite{Kulig_2017,dec2025shortestpath}.
+
+Dec a kol. skúmali tento vplyv na priemernú dĺžku najkratšej
+cesty v slovných sieťach vytvorených z anglických a čínskych
+literárnych textov. Pri zahrnutí interpunkcie pozorovali
+pri väčších sieťach podobný priebeh tejto charakteristiky
+v oboch jazykoch. Pri vynechaní interpunkcie bola priemerná
+dĺžka najkratšej cesty v skúmaných čínskych sieťach citeľne
+väčšia ako v anglických. Štúdia tak ukazuje, že rozhodnutie
+o ponechaní interpunkcie môže ovplyvniť aj výsledok porovnania
+medzi jazykmi~\cite{dec2025shortestpath}.
+
+Sieťové vlastnosti súvisiace s interpunkciou možno využiť
+aj pri skúmaní štýlu autora. Stanisz a kol. porovnávali
+anglické a poľské literárne texty pomocou vážených slovných
+sietí. Pri rozlišovaní autorov využili okrem iného vážené
+stupne vrcholov a vážené koeficienty zhlukovania vybraných
+slov a interpunkčných znamienok. Ich výsledky ukázali, že
+informácia o susedstve vybraných znamienok môže prispieť
+k rozlišovaniu autorských štýlov v skúmanom súbore
+textov~\cite{stanisz2019stylometry}.
+
+Pri analýze interpunkcie sa teda dopĺňajú údaje o jej
+frekvencii, rozmiestnení a úlohe v slovnej sieti. Frekvencie
+a vzdialenosti medzi výskytmi opisujú samotný text.
+Rozdelenie stupňov, zhlukovanie a vzdialenosti medzi
+vrcholmi opisujú sieť, ktorá z neho vznikla. Na tieto
+spôsoby analýzy nadviažeme v nasledujúcej kapitole,
+v ktorej predstavíme postup spracovania textu, tvorby
+pozičných slovných sietí a ich porovnávania s modelmi.
+
+
+\section{Súvisiace práce a nadviazanie diplomovej práce}
+\label{sec:related-work}
+
+Zahraničné práce skúmajú interpunkciu z viacerých hľadísk.
+Niektoré sledujú frekvencie znamienok a ich rozmiestnenie
+v texte. Ďalšie skúmajú, ako sa ich zahrnutie prejaví
+v štruktúre pozičných slovných sietí. Tieto prístupy sa
+navzájom dopĺňajú. Z frekvencie získame informáciu o tom,
+ako často sa znamienko vyskytuje. Zo vzdialeností medzi
+výskytmi môžeme posúdiť jeho rozmiestnenie. V slovnej sieti
+môžeme navyše sledovať, s ktorými tokenmi znamienko susedí
+a ako sa podieľa na prepojení siete.
+
+Kulig a kol.~\cite{Kulig_2017} skúmali, ako sa
+zmení závislosť medzi poradím tokenu a jeho frekvenciou,
+keď do analýzy zahrnieme aj interpunkčné znamienka.
+V skúmaných literárnych korpusoch patrili čiarka a bodka
+medzi najčastejšie tokeny a ich zahrnutie zmenilo priebeh
+Zipfovej krivky pri najvyšších frekvenciách. Pre túto prácu
+je dôležitý najmä spôsob porovnania. Frekvencie môžeme
+vyhodnotiť pre ten istý text dvakrát, najprv pri ponechaní
+znamienok medzi tokenmi a potom po ich vynechaní.
+
+Stanisz a kol.~\cite{stanisz2023punctuation} sa zamerali na
+počet slov medzi po sebe nasledujúcimi znamienkami. Pri
+porovnávaní rôznych skupín znamienok sledovali, ako sa mení
+rozdelenie dĺžok úsekov, ktoré znamienka oddeľujú. Empirické
+rozdelenia aproximovali diskrétnym Weibullovým rozdelením.
+Ich postup ukazuje, že aj texty s podobnou relatívnou
+frekvenciou interpunkcie je možné ďalej porovnávať podľa
+toho, ako sú znamienka rozmiestnené.
+
+Pri analýze slovných sietí sa pozornosť presúva od
+jednotlivých výskytov k susedstvám tokenov. Dec a
+kol.~\cite{dec2025shortestpath} porovnávali, ako sa priemerná
+dĺžka najkratšej cesty mení s počtom vrcholov v sieťach
+vytvorených z anglických a čínskych literárnych textov.
+Porovnali varianty s interpunkciou a bez nej a pozorovaný
+priebeh aproximovali pomocou modelu rastu siete. Vážené
+pozičné slovné siete využili aj Stanisz a
+kol.~\cite{stanisz2019stylometry}, ktorí pomocou charakteristík
+vybraných slov a znamienok rozlišovali autorské štýly
+v súbore anglických a poľských textov.
+
+V diplomovej práci nadviažeme na porovnávanie variantov
+s interpunkciou a bez nej. Pri analýze frekvencií využijeme
+Zipfov zákon a pri analýze siete budeme sledovať najmä
+rozdelenie stupňov vrcholov, priemerný stupeň a priemerný
+koeficient zhlukovania. Porovnanie rozšírime o experiment
+s premiešaním tokenov. V rámci každého variantu zostanú
+počty výskytov jednotlivých tokenov rovnaké. Zmení sa ich
+poradie a tým aj dvojice, ktoré môžu v sieti vytvoriť hranu.
+Na tomto základe budeme skúmať, ktoré pozorované rozdiely
+súvisia s poradím tokenov.
+
+Siete vytvorené z reálnych textov porovnáme aj so sieťami
+vygenerovanými referenčnými modelmi. Osobitne vyhodnotíme
+model \emph{Local Reuse}, ktorý najprv vytvorí postupnosť
+tokenov. Z nej potom zostavíme pozičnú slovnú sieť rovnakým
+spôsobom ako z reálneho textu. Model budeme hodnotiť podľa
+toho, do akej miery sa charakteristiky vytvorenej siete
+priblížia k hodnotám pozorovaným v reálnom texte.
+Frekvencie konkrétnych znamienok, napríklad čiarok a bodiek,
+budeme sledovať priamo v analyzovaných textoch. Tak môžeme
+posúdiť jednak spôsob používania interpunkcie v texte,
+jednak to, ako sa jej zahrnutie prejaví v slovnej sieti.

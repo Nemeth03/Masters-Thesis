@@ -1,0 +1,25 @@
+Growth Gamma Analysis...
+
+========== With Punctuation ==========
+Total tokens: 41335
+Final number of nodes: 4053
+Final number of edges: 18871
+Growth stages: 100
+Valid gamma estimates: 100
+Initial estimated gamma: 1.60261
+Final estimated gamma: 2.04092
+Minimum estimated gamma: 1.60261
+Maximum estimated gamma: 2.14011
+
+========== Without Punctuation ==========
+Total tokens: 34387
+Final number of nodes: 4039
+Final number of edges: 18738
+Growth stages: 100
+Valid gamma estimates: 100
+Initial estimated gamma: 2.82513
+Final estimated gamma: 2.01805
+Minimum estimated gamma: 1.97590
+Maximum estimated gamma: 2.82513
+
+Growth gamma analysis completed.

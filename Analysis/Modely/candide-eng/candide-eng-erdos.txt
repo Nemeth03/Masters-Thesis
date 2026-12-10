@@ -1,0 +1,32 @@
+
+Erdos-Renyi Model Analysis...
+
+========== With Punctuation ==========
+
+--- REAL NETWORK ---
+Number of nodes: 4053
+Number of edges: 18871
+Average degree: 9.31211
+Maximum degree: 1597
+Network density: 0.00230
+Average clustering: 0.52338
+
+--- ERDOS-RENYI MODEL ---
+Number of nodes: 4053
+Number of edges: 18871
+Average degree: 9.31211
+Maximum degree: 22
+Network density: 0.00230
+Average clustering: 0.00208
+
+========== Without Punctuation ==========
+
+--- REAL NETWORK ---
+Number of nodes: 4039
+Number of edges: 18738
+Average degree: 9.27853
+Maximum degree: 1190
+Network density: 0.00230
+Average clustering: 0.45320
+
+Erdos-Renyi analysis completed.

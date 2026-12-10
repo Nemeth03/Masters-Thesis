@@ -1,0 +1,33 @@
+Watts-Strogatz Model Analysis...
+
+========== With Punctuation ==========
+
+--- REAL NETWORK ---
+Number of nodes: 4053
+Number of edges: 18871
+Average degree: 9.31211
+Maximum degree: 1597
+Network density: 0.00230
+Average clustering: 0.52338
+
+--- WATTS-STROGATZ MODEL ---
+Number of nodes: 4053
+Number of edges: 20265
+Parameter k: 10
+Rewiring probability p: 0.1
+Average degree: 10.00000
+Maximum degree: 14
+Network density: 0.00247
+Average clustering: 0.48941
+
+========== Without Punctuation ==========
+
+--- REAL NETWORK ---
+Number of nodes: 4039
+Number of edges: 18738
+Average degree: 9.27853
+Maximum degree: 1190
+Network density: 0.00230
+Average clustering: 0.45320
+
+Watts-Strogatz analysis completed.

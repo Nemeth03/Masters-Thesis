@@ -1,0 +1,51 @@
+DGM Model Analysis...
+
+========== With Punctuation ==========
+
+--- REAL NETWORK ---
+Number of nodes: 4053
+Number of edges: 18871
+Average degree: 9.31211
+Maximum degree: 1597
+Network density: 0.00230
+Average clustering: 0.52338
+
+--- REAL POWER-LAW FIT ---
+Estimated gamma: 2.04092
+Minimum degree kMin: 5
+Tail nodes: 1238
+KS distance: 0.02714
+
+--- DGM MODEL ---
+Iterations: 7
+Number of nodes: 3282
+Number of edges: 6561
+Average degree: 3.99817
+Maximum degree: 256
+Network density: 0.00122
+Average clustering: 0.79964
+
+--- DGM POWER-LAW FIT ---
+Theoretical gamma: 2.58496
+Estimated gamma: 2.57194
+Minimum degree kMin: 2
+Tail nodes: 3282
+KS distance: 0.30258
+
+========== Without Punctuation ==========
+
+--- REAL NETWORK ---
+Number of nodes: 4039
+Number of edges: 18738
+Average degree: 9.27853
+Maximum degree: 1190
+Network density: 0.00230
+Average clustering: 0.45320
+
+--- REAL POWER-LAW FIT ---
+Estimated gamma: 2.01805
+Minimum degree kMin: 5
+Tail nodes: 1255
+KS distance: 0.02796
+
+DGM analysis completed.

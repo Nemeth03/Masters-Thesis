@@ -1,0 +1,118 @@
+Local Reuse Analysis — Whole Text
+Parameters are fitted and compared on the full input (in-sample fit).
+
+========== With Punctuation ==========
+Total tokens: 200854
+
+--- REAL NETWORK ---
+Number of nodes: 8574
+Number of edges: 59165
+Average degree: 13.80103
+Minimum degree: 1
+Median degree: 4.00
+Maximum degree: 3793
+Degree standard deviation: 85.64380
+Degree-1 nodes: 82 (0.96%)
+Degree-2 nodes: 3555 (41.46%)
+Network density: 0.00161
+Average clustering: 0.61845
+Transitivity: 0.03229
+Triangles: 346630
+Degree assortativity: -0.30237
+Connected components: 1
+Largest component size: 8574
+
+--- REAL NETWORK POWER-LAW FIT ---
+Estimated gamma: 2.15206
+Minimum degree kMin: 17
+Tail nodes: 1081 (12.61%)
+KS distance: 0.02046
+New-token probability: 1.00000 × t^(-0.28968)
+Fitting q using seeds 42–44...
+Parameters are scored using gamma, clustering, and mean degree.
+Selected local reuse q: 20.00%
+Median full-text fit error: 0.05327
+Model seed for plots and statistics: 42
+
+--- LOCAL REUSE MODEL ---
+Number of nodes: 8125
+Number of edges: 51242
+Average degree: 12.61342
+Minimum degree: 1
+Median degree: 3.00
+Maximum degree: 3930
+Degree standard deviation: 80.62299
+Degree-1 nodes: 869 (10.70%)
+Degree-2 nodes: 3078 (37.88%)
+Network density: 0.00155
+Average clustering: 0.63315
+Transitivity: 0.04603
+Triangles: 414253
+Degree assortativity: -0.28038
+Connected components: 1
+Largest component size: 8125
+
+--- LOCAL REUSE MODEL POWER-LAW FIT ---
+Estimated gamma: 2.04447
+Minimum degree kMin: 19
+Tail nodes: 763 (9.39%)
+KS distance: 0.01616
+Full-text fit error for plotted graph: 0.05327
+
+========== Without Punctuation ==========
+Total tokens: 162135
+
+--- REAL NETWORK ---
+Number of nodes: 8561
+Number of edges: 63803
+Average degree: 14.90550
+Minimum degree: 1
+Median degree: 4.00
+Maximum degree: 2985
+Degree standard deviation: 80.37801
+Degree-1 nodes: 49 (0.57%)
+Degree-2 nodes: 3561 (41.60%)
+Network density: 0.00174
+Average clustering: 0.55668
+Transitivity: 0.04547
+Triangles: 432641
+Degree assortativity: -0.27427
+Connected components: 1
+Largest component size: 8561
+
+--- REAL NETWORK POWER-LAW FIT ---
+Estimated gamma: 2.11772
+Minimum degree kMin: 27
+Tail nodes: 743 (8.68%)
+KS distance: 0.01154
+New-token probability: 1.00000 × t^(-0.27542)
+Fitting q using seeds 42–44...
+Parameters are scored using gamma, clustering, and mean degree.
+Selected local reuse q: 10.00%
+Median full-text fit error: 0.06235
+Model seed for plots and statistics: 42
+
+--- LOCAL REUSE MODEL ---
+Number of nodes: 8153
+Number of edges: 59976
+Average degree: 14.71262
+Minimum degree: 1
+Median degree: 3.00
+Maximum degree: 3174
+Degree standard deviation: 80.61367
+Degree-1 nodes: 457 (5.61%)
+Degree-2 nodes: 3288 (40.33%)
+Network density: 0.00180
+Average clustering: 0.58446
+Transitivity: 0.05876
+Triangles: 534972
+Degree assortativity: -0.27615
+Connected components: 1
+Largest component size: 8153
+
+--- LOCAL REUSE MODEL POWER-LAW FIT ---
+Estimated gamma: 2.18470
+Minimum degree kMin: 56
+Tail nodes: 336 (4.12%)
+KS distance: 0.01911
+Full-text fit error for plotted graph: 0.03149

@@ -1,0 +1,51 @@
+Barabasi-Albert Model Analysis...
+
+========== With Punctuation ==========
+
+--- REAL NETWORK ---
+Number of nodes: 4053
+Number of edges: 18871
+Average degree: 9.31211
+Maximum degree: 1597
+Network density: 0.00230
+Average clustering: 0.52338
+
+--- REAL POWER-LAW FIT ---
+Estimated gamma: 2.04092
+Minimum degree kMin: 5
+Tail nodes: 1238
+KS distance: 0.02714
+
+--- BARABASI-ALBERT MODEL ---
+Number of nodes: 4053
+Number of edges: 20240
+Parameter m: 5
+Average degree: 9.98766
+Maximum degree: 289
+Network density: 0.00246
+Average clustering: 0.01628
+
+--- BA POWER-LAW FIT ---
+Theoretical gamma: 3.00000
+Estimated gamma: 2.86538
+Minimum degree kMin: 16
+Tail nodes: 445
+KS distance: 0.03463
+
+========== Without Punctuation ==========
+
+--- REAL NETWORK ---
+Number of nodes: 4039
+Number of edges: 18738
+Average degree: 9.27853
+Maximum degree: 1190
+Network density: 0.00230
+Average clustering: 0.45320
+
+--- REAL POWER-LAW FIT ---
+Estimated gamma: 2.01805
+Minimum degree kMin: 5
+Tail nodes: 1255
+KS distance: 0.02796
+
+Barabasi-Albert analysis completed.

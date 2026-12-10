@@ -4,7 +4,26 @@
 \babel@toc {slovak}{}\relax 
 \babel@toc {USenglish}{}\relax 
 \babel@toc {slovak}{}\relax 
-\contentsline {chapter}{Úvod}{1}{chapter*.10}%
-\contentsline {chapter}{\numberline {1}Teória}{2}{chapter.1}%
-\contentsline {chapter}{\numberline {2}Aplikácia}{3}{chapter.2}%
-\contentsline {chapter}{Záver}{4}{chapter*.11}%
+\contentsline {chapter}{Úvod}{1}{chapter*.11}%
+\contentsline {chapter}{\numberline {1}Prehľad problematiky}{2}{chapter.1}%
+\contentsline {section}{\numberline {1.1}Teória~grafov}{2}{section.1.1}%
+\contentsline {section}{\numberline {1.2}Slovné~siete}{5}{section.1.2}%
+\contentsline {section}{\numberline {1.3}Modely~sietí a~Zipfov~zákon}{8}{section.1.3}%
+\contentsline {subsection}{\numberline {1.3.1}Referenčné modely sietí}{8}{subsection.1.3.1}%
+\contentsline {subsection}{\numberline {1.3.2}Model Local Reuse}{11}{subsection.1.3.2}%
+\contentsline {subsection}{\numberline {1.3.3}Zipfov zákon}{13}{subsection.1.3.3}%
+\contentsline {section}{\numberline {1.4}Interpunkčné~znamienka~v~texte~a~v~slovných~sieťach}{13}{section.1.4}%
+\contentsline {section}{\numberline {1.5}Súvisiace práce a nadviazanie diplomovej práce}{16}{section.1.5}%
+\contentsline {chapter}{\numberline {2}Riešenie problematiky}{18}{chapter.2}%
+\contentsline {chapter}{\numberline {3}Tvorba aplikácie}{19}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Použité~technológie}{19}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Predspracovanie~textu~a~tvorba~slovnej~siete}{19}{section.3.2}%
+\contentsline {section}{\numberline {3.3}Implementácia~sieťových~modelov}{19}{section.3.3}%
+\contentsline {section}{\numberline {3.4}Výpočet~a~zobrazenie~výsledkov}{19}{section.3.4}%
+\contentsline {section}{\numberline {3.5}Použivateľské~rozhranie}{19}{section.3.5}%
+\contentsline {section}{\numberline {3.6}Testovanie~a~validácia}{19}{section.3.6}%
+\contentsline {chapter}{\numberline {4}Výskum}{20}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Vplyv~poradia~tokenov~na~vlastnosti~slovných~sietí}{20}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Porovnanie~slovných~sietí~s~referenčnými~modelmi}{22}{section.4.2}%
+\contentsline {section}{\numberline {4.3}Vyhodnotenie~modelu~Local~Reuse}{24}{section.4.3}%
+\contentsline {chapter}{Záver}{26}{chapter*.25}%

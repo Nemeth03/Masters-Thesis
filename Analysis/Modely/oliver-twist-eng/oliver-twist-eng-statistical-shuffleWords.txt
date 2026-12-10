@@ -1,0 +1,74 @@
+Statistical Analysis...
+
+========== REAL NETWORK WITH PUNCTUATION ==========
+
+--- GRAPH ANALYSIS ---
+Number of nodes: 8574
+Number of edges: 81252
+Max degree: (',', 3537)
+Min degree: ('prophecy', 1)
+Average degree: 18.95311
+Network density: 0.00221
+Average clustering coefficient: 0.63788
+Connected components: 1
+Largest component size: 8574
+
+--- LANGUAGE ANALYSIS ---
+Number of punctuation marks: 38719
+Most common punctuation: (',', 16154)
+Least common punctuation: ('—', 10)
+Total words: 162135
+Number of unique words: 8561
+Max word length: 18
+Min word length: 1
+Average word length: 6.86614
+Number of sentences: 8823
+Max sentence length: 214
+Min sentence length: 1
+Average sentence length: 18.37640
+Number of unique bigrams: 94189
+Max bigram frequency: 1324
+Min bigram frequency: 1
+Average bigram frequency: 2.13245
+Number of unique trigrams: 178494
+Max trigram frequency: 115
+Min trigram frequency: 1
+Average trigram frequency: 1.12526
+
+========== REAL NETWORK WITHOUT PUNCTUATION ==========
+
+--- GRAPH ANALYSIS ---
+Number of nodes: 8561
+Number of edges: 81901
+Max degree: ('the', 3039)
+Min degree: ('madden', 1)
+Average degree: 19.13351
+Network density: 0.00224
+Average clustering coefficient: 0.55452
+Connected components: 1
+Largest component size: 8561
+
+--- LANGUAGE ANALYSIS ---
+Number of punctuation marks: 0
+Most common punctuation: None
+Least common punctuation: None
+Total words: 162135
+Number of unique words: 8561
+Max word length: 18
+Min word length: 1
+Average word length: 6.86614
+Number of sentences: 8823
+Max sentence length: 214
+Min sentence length: 1
+Average sentence length: 18.37640
+Number of unique bigrams: 93220
+Max bigram frequency: 549
+Min bigram frequency: 1
+Average bigram frequency: 1.73926
+Number of unique trigrams: 154075
+Max trigram frequency: 34
+Min trigram frequency: 1
+Average trigram frequency: 1.05230
+
+Statistical analysis completed.
+

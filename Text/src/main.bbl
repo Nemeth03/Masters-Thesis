@@ -1,4 +1,84 @@
-\begin{thebibliography}{1}
+\begin{thebibliography}{10}
+
+\bibitem{diestel2017graph}
+Reinhard Diestel.
+\newblock {\em Graph Theory}, volume 173 of {\em Graduate Texts in
+  Mathematics}.
+\newblock Springer, 5 edition, 2017.
+
+\bibitem{newman2003structure}
+M.~E.~J. Newman.
+\newblock The structure and function of complex networks.
+\newblock {\em SIAM Review}, 45(2):167--256, 2003.
+
+\bibitem{watts1998collective}
+Duncan~J. Watts and Steven~H. Strogatz.
+\newblock Collective dynamics of {`Small-World'} networks.
+\newblock {\em Nature}, 393:440--442, 1998.
+
+\bibitem{ferrer2001smallworld}
+Ramon Ferrer~i Cancho and Ricard~V. Sol{\'e}.
+\newblock The small world of human language.
+\newblock {\em Proceedings of the Royal Society of London. Series B: Biological
+  Sciences}, 268(1482):2261--2265, 2001.
+
+\bibitem{motter2002topology}
+Adilson~E. Motter, Alessandro P.~S. de~Moura, Ying-Cheng Lai, and Partha
+  Dasgupta.
+\newblock Topology of the conceptual network of language.
+\newblock {\em Physical Review E}, 65(6):065102, 2002.
+
+\bibitem{ferrer2004patterns}
+Ramon Ferrer~i Cancho, Ricard~V. Sol{\'e}, and Reinhard K{\"o}hler.
+\newblock Patterns in syntactic dependency networks.
+\newblock {\em Physical Review E}, 69(5):051915, 2004.
+
+\bibitem{dec2025shortestpath}
+Jakub Dec, Micha{\l} Dolina, Stanis{\l}aw Dro{\.z}d{\.z}, Jaros{\l}aw
+  Kwapie{\'n}, Jin Liu, and Tomasz Stanisz.
+\newblock Average shortest-path length in word-adjacency networks: {Chinese}
+  versus {English}.
+\newblock {\em Physical Review E}, 112(6):064318, 2025.
+
+\bibitem{manning2008introduction}
+Christopher~D. Manning, Prabhakar Raghavan, and Hinrich Sch{\"u}tze.
+\newblock {\em Introduction to Information Retrieval}.
+\newblock Cambridge University Press, 2008.
+
+\bibitem{erdos1959random}
+Paul Erd{\H{o}}s and Alfr{\'e}d R{\'e}nyi.
+\newblock On random graphs. {I}.
+\newblock {\em Publicationes Mathematicae Debrecen}, 6(3--4):290--297, 1959.
+
+\bibitem{gilbert1959random}
+Edgar~N. Gilbert.
+\newblock Random graphs.
+\newblock {\em The Annals of Mathematical Statistics}, 30(4):1141--1144, 1959.
+
+\bibitem{barabasi1999emergence}
+Albert-L{\'a}szl{\'o} Barab{\'a}si and R{\'e}ka Albert.
+\newblock Emergence of scaling in random networks.
+\newblock {\em Science}, 286(5439):509--512, 1999.
+
+\bibitem{barabasi2016network}
+Albert-László Barabási.
+\newblock {\em Network Science}.
+\newblock Cambridge University Press, Cambridge, UK, 2016.
+
+\bibitem{clauset2009powerlaw}
+Aaron Clauset, Cosma~Rohilla Shalizi, and M.~E.~J. Newman.
+\newblock Power-law distributions in empirical data.
+\newblock {\em SIAM Review}, 51(4):661--703, 2009.
+
+\bibitem{holme2002growing}
+Petter Holme and Beom~Jun Kim.
+\newblock Growing scale-free networks with tunable clustering.
+\newblock {\em Physical Review E}, 65(2):026107, 2002.
+
+\bibitem{dorogovtsev2002pseudofractal}
+S.~N. Dorogovtsev, A.~V. Goltsev, and J.~F.~F. Mendes.
+\newblock Pseudofractal scale-free web.
+\newblock {\em Physical Review E}, 65(6):066122, 2002.
 
 \bibitem{Kulig_2017}
 Andrzej Kulig, Jarosław Kwapień, Tomasz Stanisz, and Stanisław Drożdż.
@@ -6,21 +86,33 @@ Andrzej Kulig, Jarosław Kwapień, Tomasz Stanisz, and Stanisław Drożdż.
   words.
 \newblock {\em Information Sciences}, 375:98–113, January 2017.
 
+\bibitem{stanisz2023punctuation}
+Tomasz Stanisz, Stanis{\l}aw Dro{\.z}d{\.z}, and Jaros{\l}aw Kwapie{\'n}.
+\newblock Universal versus system-specific features of punctuation usage
+  patterns in major western languages.
+\newblock {\em Chaos, Solitons \& Fractals}, 168:113183, 2023.
+
+\bibitem{stanisz2019stylometry}
+Tomasz Stanisz, Jaros{\l}aw Kwapie{\'n}, and Stanis{\l}aw Dro{\.z}d{\.z}.
+\newblock Linguistic data mining with complex networks: A stylometric-oriented
+  approach.
+\newblock {\em Information Sciences}, 482:301--320, 2019.
+
 \bibitem{markovsovadynamika}
 Mária Markošová.
 \newblock Dynamika sietí.
 \newblock {\em Umelá inteligencia a kognitívna veda II}, pages 321--379,
   2010.
 
-\bibitem{barabasi2016network}
-Albert-László Barabási.
-\newblock {\em Network Science}.
-\newblock Cambridge University Press, Cambridge, UK, 2016.
-
 \bibitem{dorogovtsev2001language}
 Sergey~N Dorogovtsev and Jos{\'e} Fernando~F Mendes.
 \newblock Language as an evolving word web.
 \newblock {\em Proceedings of the Royal Society of London. Series B: Biological
   Sciences}, 268(1485):2603--2606, 2001.
+
+\bibitem{albert2000topology}
+R{\'e}ka Albert and Albert-L{\'a}szl{\'o} Barab{\'a}si.
+\newblock Topology of evolving networks: Local events and universality.
+\newblock {\em Physical Review Letters}, 85(24):5234--5237, 2000.
 
 \end{thebibliography}

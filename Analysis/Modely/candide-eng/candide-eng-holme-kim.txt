@@ -1,0 +1,52 @@
+Holme-Kim Model Analysis...
+
+========== With Punctuation ==========
+
+--- REAL NETWORK ---
+Number of nodes: 4053
+Number of edges: 18871
+Average degree: 9.31211
+Maximum degree: 1597
+Network density: 0.00230
+Average clustering: 0.52338
+
+--- REAL POWER-LAW FIT ---
+Estimated gamma: 2.04092
+Minimum degree kMin: 5
+Tail nodes: 1238
+KS distance: 0.02714
+
+--- HOLME-KIM MODEL ---
+Number of nodes: 4053
+Number of edges: 20231
+Parameter m: 5
+Triad formation probability p: 0.85
+Average degree: 9.98322
+Maximum degree: 494
+Network density: 0.00246
+Average clustering: 0.32302
+
+--- HK POWER-LAW FIT ---
+Theoretical asymptotic gamma: 3.00000
+Estimated gamma: 2.88663
+Minimum degree kMin: 13
+Tail nodes: 639
+KS distance: 0.05387
+
+========== Without Punctuation ==========
+
+--- REAL NETWORK ---
+Number of nodes: 4039
+Number of edges: 18738
+Average degree: 9.27853
+Maximum degree: 1190
+Network density: 0.00230
+Average clustering: 0.45320
+
+--- REAL POWER-LAW FIT ---
+Estimated gamma: 2.01805
+Minimum degree kMin: 5
+Tail nodes: 1255
+KS distance: 0.02796
+
+Holme-Kim analysis completed.

@@ -1,0 +1,413 @@
+\chapter{Výskum}\label{ch:research}
+
+V tejto kapitole analyzujeme pozičné slovné siete vytvorené
+z anglických verzií diel \emph{Candide} od Voltaira
+a \emph{Oliver Twist} od Charlesa Dickensa. Pri každom texte
+pracujeme s dvoma variantmi. V prvom ponecháme vybrané
+interpunkčné znamienka ako samostatné tokeny, v druhom ich
+vynecháme pred vytvorením siete. Počet tokenov $T$ a počet
+vrcholov $n$ v jednotlivých variantoch uvádzame
+v tabuľke~\ref{tab:research-inputs}.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Počty tokenov a vrcholov v analyzovaných textoch.}
+    \label{tab:research-inputs}
+    \begin{tabular}{llrr}
+        \hline
+        Dielo & Variant & Tokeny $T$ & Vrcholy $n$ \\
+        \hline
+        \emph{Candide} & s interpunkciou & $41\,335$ & $4\,053$ \\
+        \emph{Candide} & bez interpunkcie & $34\,387$ & $4\,039$ \\
+        \emph{Oliver Twist} & s interpunkciou & $200\,854$ & $8\,574$ \\
+        \emph{Oliver Twist} & bez interpunkcie & $162\,135$ & $8\,561$ \\
+        \hline
+    \end{tabular}
+\end{table}
+
+Najprv skúmame, ako sa zmení štruktúra siete po premiešaní
+tokenov. Porovnávame počet hrán, zhlukovanie a rozdelenie
+stupňov vrcholov. Pri frekvenciách tokenov sledujeme aj
+Zipfov exponent $\alpha$. V ďalších podkapitolách sa budeme
+venovať porovnaniu slovných sietí s referenčnými modelmi
+a vyhodnoteniu siete vytvorenej modelom \emph{Local Reuse}.
+
+\section{Vplyv~poradia~tokenov~na~vlastnosti~slovných~sietí}\label{sec:research-token-order}
+
+Pre každý text a variant interpunkcie vytvoríme sieť
+z pôvodného poradia spracovaných tokenov. Druhú sieť
+vytvoríme po náhodnom premiešaní celej spracovanej
+postupnosti. Vo variante s interpunkciou premiešame aj
+ponechané znamienka. Pri premiešaní zostane rovnaký
+celkový počet tokenov $T$, počet rôznych tokenov $n$
+aj počet výskytov každého tokenu. Zmení sa poradie
+tokenov, od ktorého závisí, ktoré dvojice pri tvorbe
+siete spoja hrany. Pri každom porovnaní používame
+rovnaké pravidlo tvorby pozičnej slovnej siete
+z podkapitoly~\ref{sec:word-networks}.
+
+Pri oboch dielach a oboch variantoch interpunkcie sa
+po premiešaní zvýšil počet hrán $m$. Výsledky uvádzame
+v tabuľke~\ref{tab:research-order-network}. Najmenší
+relatívny nárast sme pozorovali pri diele \emph{Candide}
+bez interpunkcie. Počet hrán sa zvýšil z $18\,738$ na
+$22\,030$, teda o $17{,}57\,\%$. Najväčší nárast sme
+zaznamenali pri diele \emph{Oliver Twist} s interpunkciou,
+kde sa počet hrán zvýšil z $59\,165$ na $81\,252$,
+teda o $37{,}33\,\%$. Pri oboch dielach bol
+relatívny nárast väčší vo variante s interpunkciou.
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \setlength{\tabcolsep}{4pt}
+    \caption[Počet hrán a priemerný koeficient zhlukovania]
+    {Počet hrán a priemerný koeficient zhlukovania pred
+    premiešaním tokenov a po ňom. Percentuálna zmena počtu hrán
+    je vyjadrená vzhľadom na pôvodné poradie.}
+    \label{tab:research-order-network}
+    \begin{tabular}{llrrrrr}
+        \hline
+        & & \multicolumn{3}{c}{Počet hrán $m$}
+          & \multicolumn{2}{c}{Priemerné zhlukovanie} \\
+        Dielo & Variant & Pôvodný & Premiešaný & Zmena (\%)
+              & Pôvodný & Premiešaný \\
+        \hline
+        \emph{Candide} & s interpunkciou & $18\,871$ & $22\,828$ & $+20{,}97$ & $0{,}52338$ & $0{,}50957$ \\
+        \emph{Candide} & bez interpunkcie & $18\,738$ & $22\,030$ & $+17{,}57$ & $0{,}45320$ & $0{,}42388$ \\
+        \emph{Oliver Twist} & s interpunkciou & $59\,165$ & $81\,252$ & $+37{,}33$ & $0{,}61845$ & $0{,}63788$ \\
+        \emph{Oliver Twist} & bez interpunkcie & $63\,803$ & $81\,901$ & $+28{,}37$ & $0{,}55668$ & $0{,}55452$ \\
+        \hline
+    \end{tabular}
+\end{table}
+
+Hrana v jednoduchom grafe zachytáva aspoň jeden výskyt
+dvojice susediacich rôznych tokenov. Vyšší počet hrán po
+premiešaní teda znamená, že v týchto postupnostiach vzniklo
+viac rôznych dvojíc susedov. Keďže počet vrcholov $n$ sa
+nezmenil, s počtom hrán sa podľa vzťahu
+\eqref{eq:priemerny-stupen} zvýšil aj priemerný stupeň
+$\bar{k}$. Napríklad v diele \emph{Oliver Twist}
+s interpunkciou vzrástol z $13{,}80103$ na $18{,}95311$.
+Siete boli vo všetkých prípadoch súvislé.
+
+Vyšší priemerný stupeň sa pritom nemusí prejaviť vyšším
+stupňom vrcholov s najväčším počtom susedov. Vo variante
+diela \emph{Candide} s interpunkciou mala čiarka najvyšší
+stupeň pri oboch poradiach, ale jej stupeň po premiešaní
+klesol z $1\,597$ na $1\,261$. Podobne pri diele
+\emph{Oliver Twist} s interpunkciou klesol stupeň čiarky
+z $3\,793$ na $3\,537$. Zmena poradia teda ovplyvnila aj to,
+ako boli hrany medzi vrcholmi rozdelené.
+
+Priemerný koeficient zhlukovania na premiešanie reagoval
+odlišne v jednotlivých variantoch. Pri diele \emph{Candide}
+klesol s interpunkciou aj bez nej. Pri diele
+\emph{Oliver Twist} s interpunkciou sa zvýšil z $0{,}61845$
+na $0{,}63788$, kým bez interpunkcie sa zmenil len mierne.
+Pri oboch dielach zostal priemerný koeficient zhlukovania
+vyšší vo variante s interpunkciou pri pôvodnom aj pri
+premiešanom poradí.
+
+Pri zhlukovaní sme sledovali aj tranzitivitu, ktorá
+vyjadruje podiel uzavretých dvojíc hrán so spoločným
+vrcholom. Po premiešaní sa zvýšila vo všetkých štyroch
+porovnaniach. Napríklad v diele \emph{Candide}
+s interpunkciou vzrástla z $0{,}03409$ na $0{,}07034$,
+hoci priemerný koeficient zhlukovania klesol. Tento
+výsledok možno vysvetliť rozdielom v spôsobe výpočtu
+uvedenom v podkapitole~\ref{sec:graph-theory}. Priemer
+lokálnych koeficientov dáva rovnakú váhu jednotlivým
+vrcholom. Pri tranzitivite má väčšiu váhu vrchol, pri
+ktorom vzniká viac dvojíc hrán.
+
+V tabuľke~\ref{tab:research-order-exponents} uvádzame
+Zipfov exponent $\alpha$ pre frekvencie tokenov a exponent
+$\gamma$ odhadnutý z chvosta rozdelenia stupňov. Pri oboch
+poradiach vychádzame z celých spracovaných postupností.
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \setlength{\tabcolsep}{4pt}
+    \caption{Zipfov exponent $\alpha$ a dvojice hodnôt
+    $\gamma$ a $k_{\min}$ pre siete z celých postupností.}
+    \label{tab:research-order-exponents}
+    \begin{tabular}{llrrr}
+        \hline
+        & & $\alpha$ & \multicolumn{2}{c}{$\gamma$ / $k_{\min}$} \\
+        Dielo & Variant & Obe poradia & Pôvodné & Premiešané \\
+        \hline
+        \emph{Candide} & s interpunkciou & $1{,}11731$ & $2{,}04092$ / $5$ & $2{,}01491$ / $9$ \\
+        \emph{Candide} & bez interpunkcie & $1{,}09020$ & $2{,}01805$ / $5$ & $2{,}03059$ / $9$ \\
+        \emph{Oliver Twist} & s interpunkciou & $1{,}33297$ & $2{,}15206$ / $17$ & $2{,}10050$ / $36$ \\
+        \emph{Oliver Twist} & bez interpunkcie & $1{,}31413$ & $2{,}11772$ / $27$ & $2{,}06559$ / $32$ \\
+        \hline
+    \end{tabular}
+\end{table}
+
+Zipfov exponent $\alpha$ sa pri premiešaní v žiadnom
+variante nezmenil. Premiešanie zachováva počty výskytov
+tokenov, a preto sa nemení ani závislosť medzi poradím
+tokenu podľa frekvencie a jeho počtom výskytov. Napríklad
+v diele \emph{Candide} s interpunkciou vyšla pri oboch
+poradiach hodnota $\alpha=1{,}11731$. Vynechanie znamienok
+mení množinu tokenov zahrnutých do frekvenčnej analýzy.
+Pri porovnaní s interpunkciou a bez nej preto dostávame
+odlišné hodnoty $\alpha$.
+
+Odhad exponentu $\gamma$ sa po premiešaní mierne zmenil.
+V troch prípadoch klesol a v diele \emph{Candide}
+bez interpunkcie vzrástol. Vo všetkých prípadoch sa
+zvýšila dolná hranica chvosta $k_{\min}$. Napríklad
+pri diele \emph{Oliver Twist} s interpunkciou sa hranica
+posunula zo stupňa $17$ na $36$. V tomto prípade podiel
+vrcholov zahrnutých do odhadu klesol z $12{,}61\,\%$ na
+$8{,}72\,\%$. Pri porovnávaní hodnôt $\gamma$ preto
+zohľadňujeme aj to, z ktorej časti rozdelenia boli
+odhadnuté.
+
+Pre každý variant oboch diel sme vyhodnotili jedno
+premiešanie. Počet hrán po ňom vzrástol vo všetkých
+štyroch prípadoch o $17{,}57\,\%$ až $37{,}33\,\%$.
+Tranzitivita sa zvýšila vo všetkých prípadoch, kým zmena
+priemerného koeficientu zhlukovania závisela od diela
+a variantu interpunkcie. Frekvencie tokenov aj Zipfov
+exponent $\alpha$ pritom zostali rovnaké. V skúmaných
+textoch teda zmena poradia tokenov viedla pri rovnakých
+frekvenciách k pozičným slovným sieťam s odlišným počtom
+hrán a odlišným zhlukovaním. Štruktúru pozičnej slovnej siete
+teda spoluurčuje poradie tokenov v postupnosti, od ktorého
+závisí, medzi ktorými vrcholmi vzniknú hrany.
+
+\section{Porovnanie~slovných~sietí~s~referenčnými~modelmi}
+\label{sec:research-reference-models}
+
+Referenčné modely sme použili na posúdenie vybraných vlastností
+pozičných slovných sietí. Sledovali sme maximálny stupeň
+$k_{\max}$, priemerný koeficient zhlukovania $\bar{C}$
+a exponent $\gamma$ odhadnutý z chvosta rozdelenia stupňov.
+Tabuľka~\ref{tab:research-reference-models} uvádza výsledky
+pre siete vytvorené z pôvodného poradia tokenov s interpunkciou.
+Erdősov--Rényiho model má rovnaký počet vrcholov aj hrán ako
+príslušná slovná sieť. Pri modeloch BA a HK je rovnaký počet
+vrcholov. Hodnoty pre BA a HK pochádzajú z konkrétnych
+simulácií. Pri DGM sú počty vrcholov a hrán určené
+etapou rastu.
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \setlength{\tabcolsep}{4pt}
+    \caption[Porovnanie siete s referenčnými modelmi.]
+    {Vybrané charakteristiky slovných sietí a sietí
+    vytvorených referenčnými modelmi. BA označuje
+    Barabásiho--Albertov model, HK Holmeho--Kimov model
+    a DGM deterministický pseudofraktálny graf Dorogovtseva,
+    Goltseva a Mendesa. Pomlčka označuje, že odhad
+    exponentu $\gamma$ pre daný model neuvádzame.}
+    \label{tab:research-reference-models}
+    \begin{tabular}{lrrrrrr}
+        \hline
+        & \multicolumn{3}{c}{\emph{Candide}}
+        & \multicolumn{3}{c}{\emph{Oliver Twist}} \\
+        Sieť alebo model
+        & $k_{\max}$ & $\bar{C}$ & $\gamma$
+        & $k_{\max}$ & $\bar{C}$ & $\gamma$ \\
+        \hline
+        Slovná sieť
+        & $1\,597$ & $0{,}52338$ & $2{,}04$
+        & $3\,793$ & $0{,}61845$ & $2{,}15$ \\
+        Erdősov--Rényiho model
+        & $22$ & $0{,}00208$ & --
+        & $30$ & $0{,}00164$ & -- \\
+        BA
+        & $289$ & $0{,}01628$ & $2{,}87$
+        & $476$ & $0{,}00962$ & $2{,}89$ \\
+        HK
+        & $494$ & $0{,}32302$ & $2{,}89$
+        & $485$ & $0{,}24101$ & $2{,}90$ \\
+        DGM
+        & $256$ & $0{,}79964$ & $2{,}57$
+        & $512$ & $0{,}79988$ & $2{,}57$ \\
+        \hline
+    \end{tabular}
+\end{table}
+
+Slovné siete mali výrazne vyšší maximálny stupeň aj priemerný
+koeficient zhlukovania než náhodné grafy s rovnakým počtom
+vrcholov a hrán. Niektoré tokeny v textoch susedili s omnoho
+väčším počtom rôznych tokenov, než sme pozorovali v náhodnej
+referencii. Zároveň boli susedia jednotlivých vrcholov
+v priemere častejšie prepojení.
+
+Chvosty rozdelení stupňov sme aproximovali mocninovým
+rozdelením od hranice $k_{\min}=5$ pri diele \emph{Candide}
+a $k_{\min}=17$ pri diele \emph{Oliver Twist}. Menšie
+hodnoty $\gamma$ pri slovných sieťach ukazujú, že ich
+odhadnuté chvosty klesajú pomalšie ako chvosty sietí
+z klasického Barabásiho--Albertovho modelu. Posúdenie,
+či je mocninové rozdelenie vhodnejšie ako iné rozdelenia,
+by si vyžadovalo ďalšie porovnanie~\cite{clauset2009powerlaw}.
+
+Holmeho--Kimov model v oboch simuláciách dosiahol vyšší
+priemerný koeficient zhlukovania než klasický
+Barabásiho--Albertov model. V oboch prípadoch však
+zostal pod hodnotou príslušnej slovnej siete. Pri raste
+tohto modelu môže nový vrchol vytvoriť trojuholník pripojením
+k susedovi vrcholu, ku ktorému sa už pripojil. V DGM vznikajú
+trojuholníky systematicky pri každej hrane z predchádzajúcej
+etapy. Priemerný koeficient zhlukovania preto v oboch
+porovnaniach dosiahol približne $0{,}80$, čo je viac než
+v príslušných slovných sieťach. Výsledky tak ukazujú, že
+rôzne pravidlá tvorby trojuholníkov môžu viesť k rozdielnej
+miere zhlukovania.
+
+V oboch dielach dosiahli pozičné slovné siete vyšší
+maximálny stupeň než všetky porovnávané referenčné grafy.
+Pri rovnakom počte vrcholov a hrán mali zároveň vyšší
+priemerný koeficient zhlukovania než grafy vytvorené
+Erdősovým--Rényiho modelom. Hodnoty zhlukovania slovných
+sietí ležali medzi nižšími hodnotami Holmeho--Kimovho
+modelu a vyššími hodnotami grafu DGM. Pri zvolených
+nastaveniach teda žiadny z referenčných modelov
+neaproximoval skúmané pozičné slovné siete súčasne
+v maximálnom stupni aj v priemernom koeficiente
+zhlukovania.
+
+\section{Vyhodnotenie~modelu~Local~Reuse}
+\label{sec:research-local-reuse}
+
+Pri vyhodnotení modelu \emph{Local Reuse} sme skúmali, do
+akej miery dokáže z postupnosti rovnakej dĺžky vytvoriť
+pozičnú slovnú sieť s podobnými vlastnosťami ako sieť
+z reálneho textu. Hlavné porovnanie sme vykonali na dielach
+\emph{Candide} a \emph{Oliver Twist} v pôvodnom poradí
+tokenov, vždy s interpunkciou aj bez nej.
+
+Parametre modelu sme odhadli z celej vstupnej postupnosti
+a výslednú sieť sme porovnali so sieťou z tej istej
+postupnosti. Pri výbere parametra $q$ sme sledovali zhodu
+priemerného stupňa $\bar{k}$, priemerného koeficientu
+zhlukovania $\bar{C}$ a exponentu $\gamma$. Chybu
+simulácie sme vypočítali ako aritmetický priemer
+absolútnych relatívnych odchýlok týchto troch hodnôt od
+hodnôt siete zo vstupného textu. Pre každú posudzovanú
+hodnotu $q$ sme použili tri inicializačné hodnoty
+generátora náhodných čísel ($42$, $43$ a $44$). Vybrali
+sme hodnotu $q$ s najnižším mediánom chyby. Tabuľky
+\ref{tab:local-reuse-calibration} a \ref{tab:local-reuse-structure}
+uvádzajú výsledky simulácie s inicializačnou hodnotou $42$.
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \setlength{\tabcolsep}{4pt}
+    \caption[Charakteristiky použité pri kalibrácii modelu \emph{Local Reuse}]
+    {Charakteristiky použité pri kalibrácii modelu
+    \emph{Local Reuse} a dolná hranica chvosta $k_{\min}$.
+    Hodnota vľavo od šípky patrí sieti zo vstupného textu
+    a hodnota vpravo simulovanej sieti.}
+    \label{tab:local-reuse-calibration}
+    \begin{tabular}{llrrrr}
+        \hline
+        Dielo & Variant & $\bar{k}$ & $\bar{C}$ & $\gamma$ & $k_{\min}$ \\
+        \hline
+        \emph{Candide} & s interpunkciou & $9{,}312 \to 9{,}703$ & $0{,}523 \to 0{,}430$ & $2{,}041 \to 2{,}090$ & $5 \to 9$ \\
+        \emph{Candide} & bez interpunkcie & $9{,}279 \to 9{,}035$ & $0{,}453 \to 0{,}378$ & $2{,}018 \to 1{,}995$ & $5 \to 5$ \\
+        \emph{Oliver Twist} & s interpunkciou & $13{,}801 \to 12{,}613$ & $0{,}618 \to 0{,}633$ & $2{,}152 \to 2{,}044$ & $17 \to 19$ \\
+        \emph{Oliver Twist} & bez interpunkcie & $14{,}906 \to 14{,}713$ & $0{,}557 \to 0{,}584$ & $2{,}118 \to 2{,}185$ & $27 \to 56$ \\
+        \hline
+    \end{tabular}
+\end{table}
+
+Priemerný stupeň a odhad exponentu $\gamma$ boli vo všetkých
+variantoch blízke hodnotám sietí zo vstupných textov.
+Pri zhlukovaní sa výsledky líšili podľa diela. V oboch
+variantoch diela \emph{Candide} model priemerný koeficient
+zhlukovania podhodnotil. Pri diele \emph{Oliver Twist}
+bol priemerný koeficient zhlukovania v simulovanej sieti
+v oboch variantoch mierne vyšší. V troch zo štyroch
+porovnaní sa zároveň zmenila hranica $k_{\min}$, od ktorej
+sme odhadovali exponent $\gamma$. Podobné hodnoty exponentu
+sa teda môžu vzťahovať na odlišné časti rozdelenia stupňov.
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \setlength{\tabcolsep}{4pt}
+    \caption[Charakteristiky sietí mimo kritéria výberu parametra $q$]
+    {Charakteristiky sietí mimo kritéria výberu
+    parametra $q$. Hodnota vľavo od šípky patrí sieti
+    zo vstupného textu a hodnota vpravo simulovanej sieti.}
+    \label{tab:local-reuse-structure}
+    \begin{tabular}{llrrr}
+        \hline
+        Dielo & Variant & Vrcholy $n$ & Hrany $m$ & Podiel $k_v=2$ (\%) \\
+        \hline
+        \emph{Candide} & s interpunkciou & $4\,053 \to 3\,927$ & $18\,871 \to 19\,052$ & $48{,}90 \to 39{,}09$ \\
+        \emph{Candide} & bez interpunkcie & $4\,039 \to 3\,940$ & $18\,738 \to 17\,799$ & $49{,}37 \to 41{,}22$ \\
+        \emph{Oliver Twist} & s interpunkciou & $8\,574 \to 8\,125$ & $59\,165 \to 51\,242$ & $41{,}46 \to 37{,}88$ \\
+        \emph{Oliver Twist} & bez interpunkcie & $8\,561 \to 8\,153$ & $63\,803 \to 59\,976$ & $41{,}60 \to 40{,}33$ \\
+        \hline
+    \end{tabular}
+\end{table}
+
+Pri rovnakej dĺžke postupnosti vytvoril model vo všetkých
+štyroch variantoch menej rôznych tokenov, a teda aj menej
+vrcholov. Počet hrán podhodnotil v troch variantoch,
+kým pri diele \emph{Candide} s interpunkciou vytvoril
+o $181$ hrán viac. Najväčší rozdiel v počte hrán sme
+pozorovali pri diele \emph{Oliver Twist} s interpunkciou.
+Priemerný koeficient zhlukovania bol v tomto prípade
+blízky hodnote slovnej siete, hoci simulovaná sieť mala
+o $13{,}4\,\%$ menej hrán. Simulované siete mali zároveň
+vo všetkých variantoch menší podiel vrcholov so stupňom
+dva. Najväčší rozdiel sme pozorovali pri diele
+\emph{Candide} s interpunkciou, kde tento podiel klesol
+z $48{,}90\,\%$ na $39{,}09\,\%$.
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \setlength{\tabcolsep}{4pt}
+    \caption[Hodnoty parametra $q$ vybrané pri kalibrácii]
+    {Hodnoty parametra $q$ vybrané pri kalibrácii
+    na pôvodnej a premiešanej postupnosti.}
+    \label{tab:local-reuse-q}
+    \begin{tabular}{llrr}
+        \hline
+        Dielo & Variant & Pôvodné poradie (\%) & Premiešané poradie (\%) \\
+        \hline
+        \emph{Candide} & s interpunkciou & $20{,}00$ & $10{,}00$ \\
+        \emph{Candide} & bez interpunkcie & $20{,}00$ & $10{,}00$ \\
+        \emph{Oliver Twist} & s interpunkciou & $20{,}00$ & $0{,}53$ \\
+        \emph{Oliver Twist} & bez interpunkcie & $10{,}00$ & $0{,}43$ \\
+        \hline
+    \end{tabular}
+\end{table}
+
+V doplnkovom experimente sme model samostatne kalibrovali
+aj na premiešaných postupnostiach z podkapitoly
+\ref{sec:research-token-order}. Vo všetkých štyroch
+porovnaniach sme pre premiešané poradie získali nižšiu
+hodnotu $q$. Pri diele \emph{Oliver Twist} klesla v oboch
+variantoch pod jedno percento. Znamená to, že pri
+zvolenom kritériu zhody uprednostnila kalibrácia po
+premiešaní menšiu pravdepodobnosť lokálneho výberu.
+Hodnoty $q$ sa vzťahujú na konkrétne vstupy, zvolené
+kritérium a posudzované nastavenia modelu.
+
+Na skúmaných vstupoch kalibrácia vo všetkých štyroch
+porovnaniach uprednostnila častejší lokálny výber pri
+pôvodnom poradí tokenov. Po kalibrácii na pôvodných
+postupnostiach sa model priblížil k priemernému stupňu
+a odhadu exponentu $\gamma$ sietí zo vstupných textov.
+Priemerný koeficient zhlukovania podhodnotil v oboch
+variantoch diela \emph{Candide} a mierne nadhodnotil
+v oboch variantoch diela \emph{Oliver Twist}.
+Vo všetkých štyroch simuláciách zároveň podhodnotil
+počet vrcholov aj podiel vrcholov so stupňom dva.
+Na textoch použitých pri kalibrácii preto model
+\emph{Local Reuse} aproximoval štruktúru pozičných
+slovných sietí iba čiastočne.

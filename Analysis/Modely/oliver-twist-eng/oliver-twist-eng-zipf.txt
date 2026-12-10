@@ -1,0 +1,31 @@
+Zipf Model Analysis...
+
+--- REAL TEXT WITH PUNCTUATION ---
+Number of nodes: 8574
+Number of edges: 59165
+Total tokens: 200854
+Max frequency: 16154
+Min frequency: 1
+Average frequency: 23.42594
+Zipf alpha: 1.33297
+R-squared: 0.98219
+
+--- REAL TEXT WITHOUT PUNCTUATION ---
+Number of nodes: 8561
+Number of edges: 63803
+Total tokens: 162135
+Max frequency: 9599
+Min frequency: 1
+Average frequency: 18.93879
+Zipf alpha: 1.31413
+R-squared: 0.98017
+
+--- IDEAL ZIPF MODEL ---
+Number of word ranks: 8574
+Number of edges: N/A
+Expected total tokens: 200854
+Max expected frequency: 20848.96493
+Min expected frequency: 2.43165
+Average expected frequency: 23.42594
+Zipf alpha: 1.00000
+R-squared: 1.00000

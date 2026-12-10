@@ -12,6 +12,9 @@
 \usepackage[slovak,USenglish]{babel}
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
+\usepackage{tikz}
+\usepackage{graphicx}
+\usepackage{caption}
 
 \linespread{1.25} % this means 1.5 line spacing
 
@@ -151,6 +154,29 @@
     \includegraphics[trim=2.5cm 5cm 2.5cm 0,width=\textwidth]{images/assignment-en.pdf}
 \fi
 
+
+% ČESTNÉ VYHLÁSENIE / DECLARATION OF HONOUR
+\newpage
+\thispagestyle{empty}
+\begin{center}
+    {\bfseries\Large
+    \ifenglish
+        Declaration of Honour
+    \else
+        Čestné vyhlásenie
+    \fi
+    }
+\end{center}
+
+
+
+Čestne vyhlasujem, že celú diplomovú prácu na tému Model distribúcie interpunkčných znamienok v rôznych textoch, vrátane všetkých jej príloh a obrázkov, som vypracoval samostatne, a to s použitím literatúry uvedenej v priloženom zozname a nástrojov umelej inteligencie. Vyhlasujem, že nástroje umelej inteligencie som použil v súlade s príslušnými právnymi predpismi, akademickými právami a slobodami, etickými a morálnymi zásadami za súčasného dodržania akademickej integrity a že ich použitie je v práci vhodným spôsobom označené.
+\vfill
+
+\noindent
+V~Bratislave, dňa \dotfill \hfill \makebox[5cm]{\dotfill}
+
+
 % ACKNOWLEDGEMENTS
 \newpage
 
@@ -185,6 +211,9 @@
 
 \newpage
 \listoffigures
+
+\newpage
+\listoftables
 
 % CONTENTS
 \mainmatter{}
